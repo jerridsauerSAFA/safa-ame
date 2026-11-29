@@ -25,6 +25,7 @@ NAV = [
     {'id': 'roca', 'file': 'roca.html', 'label': 'ROC-A (Radio)', 'hubLabel': 'ROC-A home · my progress', 'alias': ['spp-roca'],
      'kids': [part(u['pid'], u['part'], u['title']) for u in roca['units']] + [
          {'id': 'roca-mock', 'file': 'roca-mock.html', 'label': 'Mock Exams'},
+         {'id': 'roca-drills', 'file': 'roca-drills.html', 'label': 'Section Drills'},
          {'id': 'oral', 'file': 'oral.html', 'label': 'Oral Trainer'}]},
     {'id': 'pstar', 'file': 'pstar.html', 'label': 'PSTAR (Air Regulations)', 'hubLabel': 'PSTAR home · my progress', 'alias': ['spp-pstar'],
      'kids': [part(u['pid'], u['part'], u['title']) for u in pstar['units']] + [
