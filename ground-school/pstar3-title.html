@@ -35,6 +35,9 @@ h2 small{display:block;font-family:var(--body);font-weight:400;font-size:15px;co
 .tiles b{font-family:var(--display);font-weight:700;font-size:18px}
 .tiles span{color:var(--soft);font-size:15px;line-height:1.4;margin-top:2px}
 .tiles em{font-style:normal;color:var(--gold);font-family:var(--display);font-weight:600;font-size:14px;margin-top:8px}
+.tiles .hold{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:14px;align-items:start;height:100%;background:var(--panel);border:1px dashed var(--line);border-radius:16px;padding:16px 18px;color:var(--muted)}
+.tiles .hold::before{content:counter(s);grid-row:span 3;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-family:var(--display);font-weight:800}
+.tiles .hold b{color:var(--soft)}
 .pass{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--gold);background:var(--panel2);border-radius:0 12px 12px 0;color:var(--soft);font-size:16px}
 .pass b{color:var(--fg)}
 .pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
@@ -65,7 +68,7 @@ footer div{font-family:var(--display);font-weight:700;font-size:12px;letter-spac
     <ul class="lessons"><li><b>P3.1</b>Pilot Responsibilities</li><li><b>P3.2</b>Aeromedical</li><li><b>P3.3</b>Aviation Occurrences</li></ul>
   </section>
   <h2>Study this part<small>Work through them in order.</small></h2>
-  <ol class="tiles"><li><a href="pstar3-notes.html"><b>Cornell Notes</b><span>Read each lesson, then turn on study mode and quiz yourself with the cue questions.</span><em>3 lessons</em></a></li><li><a href="pstar3-cards.html"><b>Flashcards</b><span>Short daily sessions. Keep going until every card is mastered.</span><em>54 cards</em></a></li><li><a href="pstar3-quiz.html"><b>Practice Quizzes</b><span>Exam A and Exam B for every lesson, plus a mixed review of the whole part.</span><em>90 questions</em></a></li><li><a href="pstar3-lab.html"><b>Skills Lab</b><span>Fit to Fly: put the part to work, hands-on.</span><em>3 tasks</em></a></li></ol>
+  <ol class="tiles"><li><a href="pstar3-notes.html"><b>Cornell Notes</b><span>Read each lesson, then turn on study mode and quiz yourself with the cue questions.</span><em>3 lessons</em></a></li><li><a href="pstar3-cards.html"><b>Flashcards</b><span>Short daily sessions. Keep going until every card is mastered.</span><em>57 cards</em></a></li><li><a href="pstar3-quiz.html"><b>Practice Quizzes</b><span>Exam A and Exam B for every lesson, plus a mixed review of the whole part.</span><em>90 questions</em></a></li><li><a href="pstar3-lab.html"><b>Skills Lab</b><span>Fit to Fly: put the part to work, hands-on.</span><em>3 tasks</em></a></li></ol>
   <p class="pass"><b>Pass mark: 90%.</b> Aim well above it on both quizzes for every lesson before you move on.</p>
   <nav class="pager" aria-label="Parts"><a href="pstar2-title.html"><small>← Part 2</small><b>Aerodromes, Signals &amp; Equipment</b></a><a class="next" href="pstar4-title.html"><small>Part 4 →</small><b>Airspace, ATC &amp; Flight Planning</b></a></nav>
   <footer><img src="safa-mark.png" alt=""><div>LEARN. FLY. BUILD. LEAD.</div></footer>

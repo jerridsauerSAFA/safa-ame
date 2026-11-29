@@ -30,7 +30,8 @@ NAV = [
          {'id': 'oral', 'file': 'oral.html', 'label': 'Oral Trainer'}]},
     {'id': 'pstar', 'file': 'pstar.html', 'label': 'PSTAR (Air Regulations)', 'hubLabel': 'PSTAR home · my progress', 'alias': ['spp-pstar'],
      'kids': [part(u['pid'], u['part'], u['title']) for u in pstar['units']] + [
-         {'id': 'pstar-mock', 'file': 'pstar-mock.html', 'label': 'Mock Exams'}]},
+         {'id': 'pstar-mock', 'file': 'pstar-mock.html', 'label': 'Mock Exams'},
+         {'id': 'pstar-bank', 'file': 'pstar-bank.html', 'label': 'Exam Bank'}]},
     {'id': 'spp-glossary', 'file': 'spp-glossary.html', 'label': 'Glossary', 'alias': ['glossary']},
     {'id': 'c172', 'label': 'C172 Exam', 'soon': True},
     {'id': 'policy', 'label': 'Policy & Procedures', 'soon': True},
