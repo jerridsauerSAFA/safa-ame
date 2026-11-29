@@ -2,6 +2,7 @@
 The Drive originals (<pid>-title.html) can't be pulled through the connector, so these are rebuilt from the
 same COURSE data the hub pages use. If a real <pid>-title.html is ever placed in src/, build.py uses that instead."""
 import html
+import on_hold
 
 CSS = """
 :root{--bg:#000;--panel:#121110;--panel2:#1b1915;--line:#2e2a23;--fg:#fff;--muted:#a8a39a;--soft:#d8d4cc;--gold:#d8b358;
@@ -29,6 +30,9 @@ h2 small{display:block;font-family:var(--body);font-weight:400;font-size:15px;co
 .tiles b{font-family:var(--display);font-weight:700;font-size:18px}
 .tiles span{color:var(--soft);font-size:15px;line-height:1.4;margin-top:2px}
 .tiles em{font-style:normal;color:var(--gold);font-family:var(--display);font-weight:600;font-size:14px;margin-top:8px}
+.tiles .hold{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:14px;align-items:start;height:100%;background:var(--panel);border:1px dashed var(--line);border-radius:16px;padding:16px 18px;color:var(--muted)}
+.tiles .hold::before{content:counter(s);grid-row:span 3;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-family:var(--display);font-weight:800}
+.tiles .hold b{color:var(--soft)}
 .pass{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--gold);background:var(--panel2);border-radius:0 12px 12px 0;color:var(--soft);font-size:16px}
 .pass b{color:var(--fg)}
 .pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
@@ -58,7 +62,10 @@ def page(exam, hub_file, pass_pct, units, i):
          f'{u["questions"]} questions'),
         (f'{pid}-lab.html', 'Skills Lab', f'{u["lab"]["name"]}: put the part to work, hands-on.', f'{u["lab"]["n"]} tasks'),
     ]
-    tiles_html = ''.join(f'<li><a href="{f}"><b>{e(t)}</b><span>{e(d)}</span><em>{e(m)}</em></a></li>' for f, t, d, m in tiles)
+    if on_hold.held(pid):  # lab on hold: show the tile without a link
+        tiles[-1] = (None, 'Skills Lab', f'{u["lab"]["name"]}: ' + on_hold.NOTE, 'In development')
+    tiles_html = ''.join(f'<li><a href="{f}"><b>{e(t)}</b><span>{e(d)}</span><em>{e(m)}</em></a></li>' if f else
+                         f'<li><div class="hold"><b>{e(t)}</b><span>{e(d)}</span><em>{e(m)}</em></div></li>' for f, t, d, m in tiles)
     prev_ = units[i - 1] if i > 0 else None
     next_ = units[i + 1] if i + 1 < len(units) else None
     pager = ''

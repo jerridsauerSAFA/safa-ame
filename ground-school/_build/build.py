@@ -6,6 +6,7 @@ dist/  = what gets published
 import json, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import overview
+import on_hold
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, SITE, DIST = (os.path.join(ROOT, d) for d in ('src', 'site', 'dist'))
 
@@ -17,7 +18,7 @@ KIDS = [('title', 'Overview'), ('notes', 'Cornell Notes'), ('cards', 'Flashcards
 def part(pid, n, title):
     return {'id': f'{pid}-title', 'file': f'{pid}-title.html', 'label': f'Part {n} · {title}', 'hubLabel': 'Overview',
             'alias': [f'{pid}'],
-            'kids': [{'id': f'{pid}-{k}', 'file': f'{pid}-{k}.html', 'label': lab} for k, lab in KIDS[1:]]}
+            'kids': [{'id': f'{pid}-{k}', 'file': f'{pid}-{k}.html', 'label': lab} for k, lab in KIDS[1:] if f'{pid}-{k}' not in on_hold.ON_HOLD]}
 
 roca, pstar = course('roca.html'), course('pstar.html')
 NAV = [
@@ -50,6 +51,8 @@ HEAD_END = ('<link rel="stylesheet" href="spp-local.css">\n'
             '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n')
 
 def process(html, name):
+    if name == 'roca.html':
+        html = on_hold.patch_hub(html)
     if 'name="viewport"' not in html:
         html = html.replace('<head>', '<head>\n<meta name="viewport" content="width=device-width, initial-scale=1">', 1)
     # engine must run before any page script
@@ -81,6 +84,10 @@ def main():
         else:
             missing.append(fn); continue
         open(os.path.join(DIST, fn), 'w', encoding='utf-8').write(out)
+    for hid in sorted(on_hold.ON_HOLD):  # on-hold pages get the notice instead
+        exam, hub, units = ('ROC-A', 'roca.html', roca['units']) if hid.startswith('roca') else ('PSTAR', 'pstar.html', pstar['units'])
+        u = next(x for x in units if f"{x['pid']}-lab" == hid)
+        open(os.path.join(DIST, hid + '.html'), 'w', encoding='utf-8').write(process(on_hold.placeholder(exam, hub, u), hid + '.html'))
     for fn in os.listdir(SITE):
         src = os.path.join(SITE, fn)
         if fn == 'spp-local.js':
