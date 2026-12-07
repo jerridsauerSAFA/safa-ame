@@ -144,9 +144,9 @@ details.more p{margin:.5rem 0 0;font-size:.95rem;color:var(--ink)}
     <div class="reveal"><button type="button">Tap to reveal notes</button></div>
     <ul>
       <li>Most modern aircraft are designed so that with <b>every seat, the baggage bay and the tanks all full, they are overloaded</b>. Every flight is a trade: full load means less fuel and range; full range means leaving people or bags behind.</li>
-      <li><b>Overloading</b> hurts everything: higher take-off speed and <b>longer take-off run</b>; <b>lower rate and angle of climb</b>; <b>lower service ceiling</b>; <b>slower cruise</b>; <b>shorter range</b>; <b>poorer manoeuvrability</b>; higher landing speed and <b>longer landing roll</b>; and <b>extra stress on the structure</b>, especially the landing gear.</li>
+      <li><b>Overloading</b> hurts everything: a <b>higher stall speed</b> (more weight needs more lift, so the wing reaches its maximum lift at a higher speed); higher take-off speed and <b>longer take-off run</b>; <b>lower rate and angle of climb</b>; <b>lower service ceiling</b>; <b>slower cruise</b>; <b>shorter range</b>; <b>poorer manoeuvrability</b>; higher landing speed and <b>longer landing roll</b>; and <b>extra stress on the structure</b>, especially the landing gear.</li>
       <li><b>Balance</b> (where the CG sits) decides stability and control. CG <b>too far forward</b>: the aircraft may <b>not rotate</b> for take-off; longitudinal control is reduced. CG <b>too far aft</b>: the aircraft may <b>over-control in pitch</b>; longitudinal stability is reduced (Module 3).</li>
-      <li>It is <b>illegal</b> to fly an aircraft outside its allowable weight and balance <b>envelope</b>.</li>
+      <li>It is <b>illegal</b> to fly an aircraft outside its allowable weight and balance <b>envelope</b>. Weight and CG are <b>two separate checks</b> — being under maximum weight says nothing about where the CG is. Outside the CG limits, stability, control and performance are all compromised.</li>
       <li>Two reports, two owners: the <b>AME calculates and provides the empty weight and empty CG</b>; the <b>pilot calculates the loaded weight and loaded CG</b> for each flight from the AME's numbers.</li>
     </ul>
     <div class="fig"><svg viewBox="0 0 420 140" width="420" height="140" role="img" aria-label="Side view of an aircraft with a CG envelope: too far forward, within limits, too far aft">
@@ -170,7 +170,7 @@ details.more p{margin:.5rem 0 0;font-size:.95rem;color:var(--ink)}
     <ul>
       <li><b>Datum</b> — an <b>imaginary vertical plane</b> from which all horizontal measurements are taken, with the aircraft in the <b>level flight attitude</b>. Where is it? <b>Wherever the manufacturer says</b> — find it in the <b>AMM, POH or TCDS</b>. Common datums: the <b>firewall</b>, the <b>spinner</b>, the <b>nose</b>.</li>
       <li><b>Arm</b> — the <b>horizontal distance</b> (inches) from the datum to an item. It is a <b>distance</b>. Fuselage stations (FS) are numbered by their distance from the datum.</li>
-      <li><b>Sign convention:</b> <b>aft</b> of the datum = <b>positive (+)</b>; <b>forward</b> of the datum = <b>negative (−)</b>. Put the datum at the nose and every arm is positive.</li>
+      <li><b>Sign convention:</b> <b>aft</b> of the datum = <b>positive (+)</b>; <b>forward</b> of the datum = <b>negative (−)</b>. Put the datum at the nose and every arm is positive. Put it further back (the wing leading edge, say) and items — even the CG — can be <b>negative</b>. A negative CG is fine if it is inside the published limits.</li>
       <li>Side to side uses <b>butt lines (BL)</b> from the centreline (BL 0): <b>right = +</b>, <b>left = −</b>.</li>
       <li><b>Moment</b> — <b>weight × arm</b> (lb·in). Keep the signs: a positive weight at a negative arm is a negative moment; a <b>removed</b> item (negative weight) at a negative arm is a <b>positive</b> moment.</li>
       <li><b>Centre of gravity (CG)</b> — the point where the nose-heavy and tail-heavy moments are <b>exactly equal</b>: the <b>balance point</b>. It can be written as inches from the datum, a station number, or a percentage of MAC.</li>
@@ -219,7 +219,7 @@ details.more p{margin:.5rem 0 0;font-size:.95rem;color:var(--ink)}
   <div class="body">
     <div class="reveal"><button type="button">Tap to reveal notes</button></div>
     <ul>
-      <li><b>Maximum (gross) weight</b> — the most the aircraft and everything in it may weigh in flight. Found in the <b>Type Certificate Data Sheet (TCDS)</b> / Aircraft Specifications.</li>
+      <li><b>Maximum (gross) weight</b> — the most the aircraft and everything in it may weigh in flight. Found in the <b>Type Certificate Data Sheet (TCDS)</b> / Aircraft Specifications and the limitations section of the <b>Aircraft Flight Manual (AFM / POH)</b> — match the model and configuration.</li>
       <li><b>Maximum ramp (taxi) weight</b> — the heaviest it may be on the ground. <b>Maximum take-off weight</b> — the heaviest at the start of the take-off roll. The difference is the fuel burned starting and taxiing.</li>
       <li><b>Maximum landing weight</b> — the heaviest it may land at (on a wide-body it can be 100,000 lb or more below take-off weight). <b>Maximum zero-fuel weight</b> — the heaviest with no usable fuel; anything above it must be fuel.</li>
       <li><b>Empty weight</b> — the aircraft with everything that is <b>fixed in place and installed</b>: airframe, powerplant, required and optional equipment, fixed ballast, full engine coolant, hydraulic fluid, <b>residual (unusable) fuel</b>, oil, radios. <b>Empty weight CG</b> = where it balances in that condition.</li>
@@ -275,6 +275,7 @@ details.more p{margin:.5rem 0 0;font-size:.95rem;color:var(--ink)}
       <li>Why level? <b>Tail low → CG appears further aft</b> than it is; <b>tail high → CG appears too far forward</b>.</li>
       <li>Weigh in a <b>closed hangar, fans off, no air currents</b>; outside only if wind and moisture are negligible. Aircraft <b>clean and dry</b> — remove dirt, oil, grease, moisture.</li>
       <li><b>Configure per the manual:</b> flaps, spoilers, slats as instructed; all equipment on the certificated list installed and in place; <b>baggage bays empty</b>; items not normally carried removed; inspection plates, caps, cowlings, doors and exits <b>fitted and in flight position</b>. Hydraulic systems <b>full</b>; drinking water and lavatory tanks <b>drained</b> (unless the manufacturer says otherwise).</li>
+      <li><b>Match the weighing sheet</b>: anything it lists — the <b>flight manual</b>, for example — goes <b>aboard at the station it gives</b>; loose tools and rags come out. Move the manual and you move its moment.</li>
       <li><b>Tare weight</b> — chocks, blocks or stands sitting on the scales are <b>subtracted</b> from the scale reading.</li>
     </ul>
     <div class="fig"><svg viewBox="0 0 420 140" width="420" height="140" role="img" aria-label="Aircraft on three platform scales with a spirit level on the door sill, showing that a tail-low attitude moves the apparent CG aft">
@@ -499,7 +500,7 @@ details.more p{margin:.5rem 0 0;font-size:.95rem;color:var(--ink)}
   <div class="score" id="score"></div>
 </section>
 
-<p class="flag">Source: ASYS 245 Module 7 Weight &amp; Balance course deck plus the SAIT AXT ASYS 220 Weight &amp; Balance deck (worked weighing, amendment, addendum and ballast examples), both built on FAA-H-8083-1B and CARs Standard 571 Appendix C. Built from the decks before class notes — it will be reconciled against the class notes when they arrive. Regulatory references are as stated in the decks; confirm current wording at tc.canada.ca for any real job.</p>
+<p class="flag">Source: ASYS 245 Module 7 Weight &amp; Balance course deck plus the SAIT AXT ASYS 220 Weight &amp; Balance deck (worked weighing, amendment, addendum and ballast examples), both built on FAA-H-8083-1B and CARs Standard 571 Appendix C. Built from the decks before class notes — it will be reconciled against the class notes when they arrive. Regulatory references are as stated in the decks; confirm current wording at tc.canada.ca for any real job. Checked against the Quiz 3 review package on Dec 7, 2026.</p>
 </div>
 
 <script>
@@ -523,11 +524,14 @@ details.more p{margin:.5rem 0 0;font-size:.95rem;color:var(--ink)}
   var Q=[
     {q:'Who is responsible for the empty weight and balance report, and who for the loaded one?',o:['Pilot — both','AME — empty; pilot — loaded','Transport Canada — both'],a:1,fb:'The AME weighs, calculates and provides the empty weight and CG; the pilot works out the loaded weight and CG for each flight from those numbers.'},
     {q:'A CG too far forward can mean…',o:['the aircraft may not rotate for take-off','the aircraft over-controls in pitch','nothing — only aft CG matters'],a:0,fb:'Forward = nose-heavy: may not rotate, reduced longitudinal control. Aft = over-controls, reduced stability.'},
-    {q:'The datum is…',o:['the main wheel centreline','an imaginary vertical plane chosen by the manufacturer that all arms are measured from','always the firewall'],a:1,fb:'It is wherever the manufacturer says — find it in the AMM, POH or TCDS. Firewall, spinner and nose are common choices.'},
+    {q:'An aircraft is loaded 40 lb under its maximum weight. Its CG…',o:['must be inside the limits too','still has to be checked against the forward and aft limits for that weight','only matters if the aircraft is over maximum weight'],a:1,fb:'Weight and CG are separate limits. An aft CG under maximum weight still reduces longitudinal stability.'},
+ {q:'The same aircraft is loaded heavier, same CG and flap setting. Its stall speed…',o:['rises','falls','stays the same'],a:0,fb:'More weight needs more lift. The wing reaches its maximum lift coefficient at a higher speed, so the 1 g stall speed goes up.'},
+ {q:'The datum is…',o:['the main wheel centreline','an imaginary vertical plane chosen by the manufacturer that all arms are measured from','always the firewall'],a:1,fb:'It is wherever the manufacturer says — find it in the AMM, POH or TCDS. Firewall, spinner and nose are common choices.'},
     {q:'An item 15 inches forward of the datum has an arm of…',o:['+15','−15','0'],a:1,fb:'Aft of the datum is positive, forward is negative. Put the datum at the nose and every arm comes out positive.'},
     {q:'Moment equals…',o:['weight ÷ arm','weight × arm','arm ÷ weight'],a:1,fb:'Weight × arm, in lb·in, keeping the signs of both.'},
     {q:'To find the CG from a weight-and-balance table you…',o:['add the arms and divide by the number of items','divide total moment by total weight','divide total weight by total moment'],a:1,fb:'CG = ΣM ÷ ΣW. Never add the arm column — the CG comes out of the division.'},
-    {q:'Useful load is…',o:['maximum gross weight − empty weight','empty weight + fuel','maximum landing weight − fuel'],a:0,fb:'Everything you may legally add: crew, passengers, bags and usable fuel.'},
+    {q:'With aft positive, a loaded CG works out to −2.5 in. That means…',o:['a sign error — a CG cannot be negative','the CG is 2.5 in forward of the datum; compare it with the published limits','the aircraft is out of limits'],a:1,fb:'Negative just means forward of the datum. Some types put the datum where the CG normally sits ahead of it. Acceptance depends only on the limits.'},
+ {q:'Useful load is…',o:['maximum gross weight − empty weight','empty weight + fuel','maximum landing weight − fuel'],a:0,fb:'Everything you may legally add: crew, passengers, bags and usable fuel.'},
     {q:'A large aircraft must be reweighed…',o:['every year','every five years, or after major work including paint','only if the report is lost'],a:1,fb:'Standard 625 Appendix C: every five years unless on an approved fleet program. Paint counts as major work — it weighs a lot.'},
     {q:'The aircraft is weighed slightly tail-low. The calculated CG will appear…',o:['too far aft','too far forward','unchanged'],a:0,fb:'Tail low = CG reads further aft than it is; tail high = too far forward. Level it using the TCDS levelling means.'},
     {q:'When weighing for empty weight, the fuel on board should be…',o:['full tanks, no correction','residual (unusable) fuel only — or corrected mathematically to that','half tanks'],a:1,fb:'Three options: no fuel (add unusable back), residual only, or full tanks (subtract usable). Use a hydrometer for the density.'},

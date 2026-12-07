@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Quiz 3 Study Review Assignment · ASYS 245</title>
+<meta name="description" content="The Quiz 3 study review assignment online: climb profiles, a wind-tunnel test and a weight-and-balance load, with number checks and model answers.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;500;600&display=swap">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ASYS 245"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="stylesheet" href="../../assets/safa-nav.css">
+<link rel="stylesheet" href="../../assets/safa-touch.css">
+<link rel="stylesheet" href="../../assets/safa.css">
+<style>
+.rv [hidden]{display:none!important}
+.rv .part{margin:2rem 0 .4rem}
+.rv .part .e{margin-bottom:.3rem}
+.rv .part h2{margin:0 0 .3rem;font:700 1.7rem/1.1 var(--display);letter-spacing:0;text-transform:none;color:var(--ink)}
+.rv .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:0 0 12px}
+.rv .fig{margin:4px 0 0}
+.rv .fig svg{display:block;width:100%;max-width:520px;margin:0 auto}
+.rv .q{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 12px;margin:0 0 12px}
+.rv .q .qt{display:flex;gap:12px;align-items:flex-start;margin:0 0 10px;color:var(--ink);font-weight:500}
+.rv .q .qn{flex:none;font:700 1.25rem/1 var(--display);color:var(--gold-deep);min-width:1.6em;padding-top:2px}
+.rv textarea{display:block;width:100%;min-height:84px;padding:10px 12px;font:1rem/1.5 var(--font);color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:var(--radius-s);resize:vertical}
+.rv .nums{display:flex;flex-wrap:wrap;gap:8px 14px;margin:10px 0 0}
+.rv .nums label{display:flex;flex-direction:column;gap:4px;font-size:.88rem;color:var(--ink-2)}
+.rv .nums input,.rv td input{min-height:44px;width:9.5em;padding:0 10px;font:600 1rem var(--font);color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:var(--radius-s);font-variant-numeric:tabular-nums}
+.rv input.ok{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.rv input.no{border-color:var(--bad,#b3261e);box-shadow:inset 0 0 0 1px var(--bad,#b3261e)}
+.rv .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.rv .res{font-size:.92rem;margin:.5rem 0 0;color:var(--ink-2);min-height:1.2em}
+.rv .res b.ok{color:var(--ok)} .rv .res b.no{color:var(--bad,#b3261e)}
+.rv .model{border-left:4px solid var(--gold);background:var(--card-2);border-radius:0 var(--radius-s) var(--radius-s) 0;padding:10px 14px;margin:10px 0 0;color:var(--ink)}
+.rv .model .lbl{display:block;font:600 .72rem var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:2px}
+.rv .model p{margin:.2rem 0;color:var(--ink)}
+.rv .aloud{border:1px dashed var(--line-2);border-radius:var(--radius);padding:14px 16px;margin:0 0 12px;background:transparent}
+.rv .aloud b.h{display:block;font:600 .75rem var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:4px}
+.rv table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
+.rv th,.rv td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.rv th{font:600 .72rem var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.rv td input{width:7.5em}
+.rv .tbl{overflow-x:auto;margin:0 -4px}
+@media(max-width:480px){.rv table{font-size:.86rem}.rv th,.rv td{padding:6px 4px}.rv th{letter-spacing:.04em}.rv td input{width:4.6em;padding:0 6px;font-size:.92rem}.rv .q .tbl{margin:0 -6px}}
+.rv .worked{background:var(--card-2);border-radius:var(--radius-s);padding:10px 14px;margin:0 0 12px;font-size:.95rem}
+.rv .worked b.h{display:block;font:600 .72rem var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep)}
+.rv .limits{font-size:.95rem;margin:10px 0 0;color:var(--ink)}
+.rv .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:.6rem 0 0}
+.rv .tools .meta{margin-left:auto}
+</style>
+</head><body data-exam="quiz-3" data-page="review"><main class="hub rv">
+<div class="e">Quiz 3 review · Study review assignment</div>
+<h1>Three Cases</h1>
+<p class="lead">The review assignment from the booklet, online. Write your answer first, check any numbers, then open the model answer and fix your own work. Pages 1 and 2 work best with a partner. Your answers save on this device.</p>
+<div class="tools"><a class="btn" href="SAFA_ASYS245_Quiz3_Review_Booklet.pdf" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Paper version (booklet PDF)</a><button type="button" id="clearAll">Clear my answers</button><span class="meta" id="saved"></span></div>
+
+<!-- ================= PART 1 ================= -->
+<section class="part" aria-labelledby="p1"><div class="e">Part 1 of 3 · Performance</div><h2 id="p1">Which climb meets the goal?</h2>
+<p>Two simulator runs reach the same height in still air. Use the graph and the elapsed times to decide which run best serves each goal.</p></section>
+<div class="card fig"><svg viewBox="0 0 420 226" role="img" aria-label="Graph of height gained against horizontal distance. Aspen, 30 seconds, climbs from zero to 300 feet by 1,800 feet of horizontal distance. Cedar, 24 seconds, climbs from zero to 300 feet by 2,400 feet." font-family="Inter,system-ui,sans-serif">
+  <g stroke="var(--line)" stroke-width="1"><line x1="56" y1="40" x2="400" y2="40"/><line x1="56" y1="86.7" x2="400" y2="86.7"/><line x1="56" y1="133.3" x2="400" y2="133.3"/>
+  <line x1="142" y1="40" x2="142" y2="180"/><line x1="228" y1="40" x2="228" y2="180"/><line x1="314" y1="40" x2="314" y2="180"/><line x1="400" y1="40" x2="400" y2="180"/></g>
+  <path d="M56 40V180H400" fill="none" stroke="var(--dia-line)" stroke-width="1.5"/>
+  <g font-size="10" fill="var(--ink-2)" text-anchor="end"><text x="50" y="183.5">0</text><text x="50" y="137">100</text><text x="50" y="90">200</text><text x="50" y="43.5">300</text></g>
+  <g font-size="10" fill="var(--ink-2)" text-anchor="middle"><text x="56" y="194">0</text><text x="142" y="194">600</text><text x="228" y="194">1,200</text><text x="314" y="194">1,800</text><text x="400" y="194">2,400</text></g>
+  <text x="228" y="214" font-size="11" fill="var(--ink)" text-anchor="middle">Horizontal distance (ft)</text>
+  <text x="8" y="22" font-size="11" fill="var(--ink)">Height gained (ft)</text>
+  <line x1="56" y1="180" x2="400" y2="40" stroke="var(--dia-line)" stroke-width="2.5"/>
+  <line x1="56" y1="180" x2="314" y2="40" stroke="var(--dia-hi)" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <circle cx="314" cy="40" r="4" fill="var(--dia-hi)"/><circle cx="400" cy="40" r="4" fill="var(--dia-line)"/>
+  <text x="306" y="30" font-size="11" font-weight="700" fill="var(--formula)" text-anchor="end">Aspen · 30 s</text>
+  <text x="400" y="30" font-size="11" font-weight="700" fill="var(--ink)" text-anchor="end">Cedar · 24 s</text>
+</svg></div>
+
+<div class="q" data-q="1"><p class="qt"><span class="qn">01</span><span>You need 300 ft of height in the <b>least time</b>. Choose a run, calculate its climb rate in ft/min and name the V-speed objective it illustrates.</span></p>
+<textarea data-k="t1" aria-label="Your answer to question 1"></textarea>
+<div class="nums"><label>Cedar's climb rate (ft/min)<input data-k="n1a" data-ans="750" inputmode="decimal" autocomplete="off"></label><label>Aspen's climb rate (ft/min)<input data-k="n1b" data-ans="600" inputmode="decimal" autocomplete="off"></label></div>
+<div class="btns"><button type="button" data-check>Check numbers</button><button type="button" data-show>Show model answer</button></div><p class="res" aria-live="polite"></p>
+<div class="model" hidden><span class="lbl">Model answer</span><p><b>Cedar.</b> It gains 300 ft in 24 s: 300 × (60 ÷ 24) = <b>750 ft/min</b>. Aspen gains 300 ft in 30 s = 600 ft/min. Most height per minute is the <b>Vy (best rate)</b> objective.</p></div></div>
+
+<div class="q" data-q="2"><p class="qt"><span class="qn">02</span><span>You need the <b>most height by 1,800 horizontal ft</b>. Read the height of both runs there. Which run serves this goal, and which V-speed objective does it illustrate?</span></p>
+<textarea data-k="t2" aria-label="Your answer to question 2"></textarea>
+<div class="nums"><label>Aspen at 1,800 ft (ft)<input data-k="n2a" data-ans="300" data-tol="5" inputmode="decimal" autocomplete="off"></label><label>Cedar at 1,800 ft (ft)<input data-k="n2b" data-ans="225" data-tol="8" inputmode="decimal" autocomplete="off"></label></div>
+<div class="btns"><button type="button" data-check>Check numbers</button><button type="button" data-show>Show model answer</button></div><p class="res" aria-live="polite"></p>
+<div class="model" hidden><span class="lbl">Model answer</span><p><b>Aspen</b> has gained 300 ft by 1,800 horizontal ft; Cedar is only about <b>225 ft</b> there. Aspen flies the steeper path — the <b>Vx (best angle)</b> objective. The graph's axis measures distance; the times tell you about rate, not angle.</p></div></div>
+
+<div class="q" data-q="3"><p class="qt"><span class="qn">03</span><span>A glider has a <b>9:1</b> glide ratio in still air. How far horizontally does it travel while losing 400 ft? Show your setup with units.</span></p>
+<textarea data-k="t3" aria-label="Your answer to question 3"></textarea>
+<div class="nums"><label>Horizontal distance (ft)<input data-k="n3" data-ans="3600" inputmode="decimal" autocomplete="off"></label></div>
+<div class="btns"><button type="button" data-check>Check number</button><button type="button" data-show>Show model answer</button></div><p class="res" aria-live="polite"></p>
+<div class="model" hidden><span class="lbl">Model answer</span><p><b>3,600 ft.</b> 9:1 means 9 ft forward for every 1 ft down, so 9 × 400 ft = 3,600 ft in still air.</p></div></div>
+
+<div class="q" data-q="4"><p class="qt"><span class="qn">04</span><span>Both runs are repeated at a <b>heavier weight</b>, with the same CG and flap setting. Predict the change in 1 g stall speed and explain it in terms of lift.</span></p>
+<textarea data-k="t4" aria-label="Your answer to question 4"></textarea>
+<div class="btns"><button type="button" data-show>Show model answer</button></div>
+<div class="model" hidden><span class="lbl">Model answer</span><p>Stall speed <b>increases</b>. The wing must support more weight. With the same maximum lift coefficient it needs a <b>higher speed</b> to make that lift at 1 g.</p></div></div>
+
+<!-- ================= PART 2 ================= -->
+<section class="part" aria-labelledby="p2"><div class="e">Part 2 of 3 · Performance</div><h2 id="p2">When does the wing go transonic?</h2>
+<p>A sensor array measures the fastest local airflow anywhere on a model wing. The local speed of sound in the undisturbed tunnel air is <b>630 mph</b> for all three runs.</p></section>
+<div class="card tbl"><table>
+<thead><tr><th>Run</th><th>Tunnel true airspeed</th><th>Free-stream Mach</th><th>Fastest local Mach</th></tr></thead>
+<tbody><tr><td><b>A</b></td><td>428.4 mph</td><td>0.68</td><td>0.92</td></tr>
+<tr><td><b>B</b></td><td>466.2 mph</td><td>0.74</td><td>1.00</td></tr>
+<tr><td><b>C</b></td><td>504.0 mph</td><td><i>calculate below</i></td><td>1.12</td></tr></tbody></table></div>
+
+<div class="q" data-q="5"><p class="qt"><span class="qn">05</span><span>Calculate the free-stream Mach number for run C. A classmate divided by 761 mph. Explain which sound speed belongs in this calculation and why.</span></p>
+<textarea data-k="t5" aria-label="Your answer to question 5"></textarea>
+<div class="nums"><label>Run C free-stream Mach<input data-k="n5" data-ans="0.80" data-tol="0.005" inputmode="decimal" autocomplete="off"></label></div>
+<div class="btns"><button type="button" data-check>Check number</button><button type="button" data-show>Show model answer</button></div><p class="res" aria-live="polite"></p>
+<div class="model" hidden><span class="lbl">Model answer</span><p><b>Mach 0.80.</b> 504 ÷ 630 = 0.80. The tunnel's <b>local</b> speed of sound sets the bottom of the fraction. 761 mph is only the standard sea-level value — dividing by it gives 0.66, which is wrong here.</p></div></div>
+
+<div class="q" data-q="6"><p class="qt"><span class="qn">06</span><span>Identify the <b>subsonic</b> run, the run <b>at critical Mach</b> and the run showing <b>mixed transonic flow</b>. Cite one sensor reading for each decision.</span></p>
+<textarea data-k="t6" aria-label="Your answer to question 6"></textarea>
+<div class="btns"><button type="button" data-show>Show model answer</button></div>
+<div class="model" hidden><span class="lbl">Model answer</span><p><b>A is subsonic</b> — its fastest local flow is only Mach 0.92. <b>B is at critical Mach</b> — the fastest point first reaches Mach 1.00, at a free-stream Mach of 0.74. <b>C is transonic</b> — Mach 1.12 on the wing alongside a subsonic free stream.</p></div></div>
+
+<div class="q" data-q="7"><p class="qt"><span class="qn">07</span><span>A probe follows air through a <b>normal shock</b> in run C. Predict how static pressure, static temperature and airspeed change. Explain one possible effect on lift if the boundary layer separates.</span></p>
+<textarea data-k="t7" aria-label="Your answer to question 7"></textarea>
+<div class="btns"><button type="button" data-show>Show model answer</button></div>
+<div class="model" hidden><span class="lbl">Model answer</span><p>Static <b>pressure rises</b>, static <b>temperature rises</b> and the airflow <b>slows</b>. The pressure jump can separate the boundary layer, which <b>reduces lift</b> and can cause a <b>shock stall</b>.</p></div></div>
+
+<div class="q" data-q="8"><p class="qt"><span class="qn">08</span><span>A <b>swept</b> test wing reaches its first local sonic point at free-stream Mach 0.79. Compare this with the original and explain how sweep can account for the change.</span></p>
+<textarea data-k="t8" aria-label="Your answer to question 8"></textarea>
+<div class="btns"><button type="button" data-show>Show model answer</button></div>
+<div class="model" hidden><span class="lbl">Model answer</span><p>Critical Mach rises from <b>0.74 to 0.79</b>, an increase of 0.05. Sweep <b>reduces the flow component perpendicular to the leading edge</b>, so sonic flow first appears at a higher free-stream Mach number.</p></div></div>
+
+<div class="aloud"><b class="h">Explain it aloud</b><p style="margin:0;color:var(--ink)">Without looking at the table, tell a partner how the wing sensor can read Mach 1.12 while the tunnel itself is below Mach 1.</p>
+<div class="btns"><button type="button" data-show>What a good explanation says</button></div>
+<div class="model" hidden><span class="lbl">Listen for</span><p>The wing <b>speeds the air up</b> over its surface, so the <b>local</b> flow can pass Mach 1 before the <b>free stream</b> does. The tunnel number is the free stream; the sensor reads the local flow. Mixed subsonic and supersonic flow = <b>transonic</b>.</p></div></div>
+
+<!-- ================= PART 3 ================= -->
+<section class="part" aria-labelledby="p3"><div class="e">Part 3 of 3 · Weight &amp; balance</div><h2 id="p3">Can this load be accepted?</h2>
+<p>Use the fictional training limits below. Aft is positive and arms are measured from the manufacturer's datum. Show the sign and unit on each value.</p></section>
+<div class="worked"><b class="h">Worked example · a single item</b>A 5 lb battery at arm −18 in has a moment of 5 lb × (−18 in) = <b>−90 lb·in</b>. The negative sign tells you which side of the datum the battery is on.</div>
+
+<div class="q" data-q="9"><p class="qt"><span class="qn">09</span><span>Add the case to the aircraft and complete the table (CG = total moment ÷ total weight). Then compare the assembled weight and CG with <b>both</b> limits and record the margin or exceedance for each.</span></p>
+<div class="tbl"><table>
+<thead><tr><th>Item</th><th>Weight (lb)</th><th>Arm (in)</th><th>Moment (lb·in)</th></tr></thead>
+<tbody><tr><td>Aircraft before case</td><td>1,500</td><td>+36.0</td><td>+54,000</td></tr>
+<tr><td>Equipment case</td><td>100</td><td>+76.0</td><td><input data-k="n9a" data-ans="7600" inputmode="decimal" autocomplete="off" aria-label="Case moment"></td></tr>
+<tr><td><b>Assembled load</b></td><td><input data-k="n9b" data-ans="1600" inputmode="decimal" autocomplete="off" aria-label="Assembled weight"></td><td><input data-k="n9d" data-ans="38.5" data-tol="0.05" inputmode="decimal" autocomplete="off" aria-label="Assembled CG arm"></td><td><input data-k="n9c" data-ans="61600" inputmode="decimal" autocomplete="off" aria-label="Assembled moment"></td></tr></tbody></table></div>
+<p class="limits"><b>Limits:</b> maximum weight 1,650 lb. At 1,600 lb the permitted CG range is +34.0 through +38.0 in, inclusive.</p>
+<textarea data-k="t9" aria-label="Your comparison with the limits for question 9" placeholder="Weight check: … CG check: … Accept or reject?"></textarea>
+<div class="btns"><button type="button" data-check>Check table</button><button type="button" data-show>Show model answer</button></div><p class="res" aria-live="polite"></p>
+<div class="model" hidden><span class="lbl">Model answer</span><p>Case moment = 100 × 76 = <b>+7,600 lb·in</b>. Totals: <b>1,600 lb</b> and <b>+61,600 lb·in</b>, so CG = 61,600 ÷ 1,600 = <b>+38.5 in</b>.</p><p>Weight is <b>50 lb under</b> the 1,650 lb maximum ✓. The CG is <b>0.5 in aft</b> of +38.0 in ✗. <b>The load fails</b> — one failed check is enough.</p></div></div>
+
+<div class="q" data-q="10"><p class="qt"><span class="qn">10</span><span>Move the case to <b>+64.0 in</b> without changing its weight. Find the revised total moment and CG. Does it meet both limits? Explain why the CG moved.</span></p>
+<textarea data-k="t10" aria-label="Your answer to question 10"></textarea>
+<div class="nums"><label>Total moment (lb·in)<input data-k="n10a" data-ans="60400" inputmode="decimal" autocomplete="off"></label><label>CG (in)<input data-k="n10b" data-ans="37.75" data-tol="0.02" inputmode="decimal" autocomplete="off"></label></div>
+<div class="btns"><button type="button" data-check>Check numbers</button><button type="button" data-show>Show model answer</button></div><p class="res" aria-live="polite"></p>
+<div class="model" hidden><span class="lbl">Model answer</span><p>At +64.0 in the case gives +6,400 lb·in. Total moment = <b>+60,400 lb·in</b>, so CG = 60,400 ÷ 1,600 = <b>+37.75 in</b>. Weight stays 1,600 lb. The CG is 0.25 in inside the aft limit — <b>both checks pass</b>. Moving the case forward cut its moment, so the CG moved forward.</p></div></div>
+
+<div class="q" data-q="11"><p class="qt"><span class="qn">11</span><span>The weighing sheet specifies a <b>2 lb flight manual at +20 in</b>. A classmate leaves it at +60 in. By how much would this change the measured total weight and the total moment?</span></p>
+<textarea data-k="t11" aria-label="Your answer to question 11"></textarea>
+<div class="nums"><label>Change in total weight (lb)<input data-k="n11a" data-ans="0" inputmode="decimal" autocomplete="off"></label><label>Change in total moment (lb·in)<input data-k="n11b" data-ans="80" inputmode="decimal" autocomplete="off"></label></div>
+<div class="btns"><button type="button" data-check>Check numbers</button><button type="button" data-show>Show model answer</button></div><p class="res" aria-live="polite"></p>
+<div class="model" hidden><span class="lbl">Model answer</span><p>Weight change = <b>0 lb</b> — the same manual is aboard. Moment at +20 in = +40 lb·in; at +60 in = +120 lb·in. The error is <b>+80 lb·in</b>, which shifts the measured CG aft. The weighing sheet sets where the manual goes.</p></div></div>
+
+<div class="q" data-q="12"><p class="qt"><span class="qn">12</span><span>From memory, describe one mistake you corrected on this page and the check you will use to catch it next time.</span></p>
+<textarea data-k="t12" aria-label="Your answer to question 12"></textarea>
+<div class="btns"><button type="button" data-show>Show an example</button></div>
+<div class="model" hidden><span class="lbl">Example</span><p>"I averaged the two arms. Next time I'll add the moments, divide by the total weight, and check that the CG lands closer to the heavier item."</p></div></div>
+
+<div class="aloud"><b class="h">One more retrieval</b><p style="margin:0;color:var(--ink)">Put the answers away. Start from the original loading (case at +76 in) and move the case <b>one inch forward</b> in your head. Which total changes? Which stays fixed?</p>
+<div class="btns"><button type="button" data-show>Check your thinking</button></div>
+<div class="model" hidden><span class="lbl">Answer</span><p>Total <b>weight stays fixed</b> at 1,600 lb. Total <b>moment drops by 100 lb·in</b> (100 lb × 1 in), so the CG moves forward a little: 61,500 ÷ 1,600 ≈ +38.44 in — still aft of the +38.0 in limit.</p></div></div>
+
+<p class="meta" style="margin-top:20px">From the Quiz 3 study review assignment and its answer key. The weights and limits in Part 3 are fictional training numbers — never use them on a real aircraft.</p>
+</main>
+<script src="../../assets/safa.js" defer></script>
+<script>
+(function(){
+  var KEY='asys245-quiz3-review', st={};
+  try{ st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ st={}; }
+  var savedEl=document.getElementById('saved'), timer=null;
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); savedEl.textContent='Saved on this device'; clearTimeout(timer); timer=setTimeout(function(){ savedEl.textContent=''; },1800); }catch(e){} }
+  var fields=document.querySelectorAll('[data-k]');
+  fields.forEach(function(f){ var k=f.getAttribute('data-k'); if(st[k]!=null) f.value=st[k];
+    f.addEventListener('input',function(){ st[k]=f.value; f.classList.remove('ok','no'); save(); }); });
+  function num(v){ v=String(v||'').replace(/[,\s+]/g,'').replace('−','-'); return v===''?NaN:parseFloat(v); }
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest('button'); if(!b) return;
+    var box=b.closest('.q,.aloud');
+    if(b.hasAttribute('data-show')&&box){ var m=box.querySelector('.model'); m.hidden=!m.hidden;
+      b.textContent=m.hidden?b.getAttribute('data-orig'):'Hide the answer'; b.setAttribute('aria-expanded',String(!m.hidden)); return; }
+    if(b.hasAttribute('data-check')&&box){
+      var ins=box.querySelectorAll('input[data-ans]'), right=0, blank=0, tips=[];
+      ins.forEach(function(i){ var v=num(i.value), a=parseFloat(i.getAttribute('data-ans')), tol=parseFloat(i.getAttribute('data-tol')||'0.5');
+        i.classList.remove('ok','no'); if(isNaN(v)){ blank++; return; }
+        if(Math.abs(v-a)<=tol){ i.classList.add('ok'); right++; } else { i.classList.add('no'); if(Math.abs(v+a)<=tol&&a!==0) tips.push('check the sign'); } });
+      var res=box.querySelector('.res'), n=ins.length;
+      res.innerHTML = blank===n ? 'Type a number first.' :
+        (right===n ? '<b class="ok">✓ All '+(n>1?n+' ':'')+'right.</b> Now compare your reasoning with the model answer.' :
+        '<b class="no">'+right+' of '+n+' right.</b> '+(blank?blank+' blank. ':'')+(tips.length?'Hint: '+tips[0]+'. ':'')+'Rework the red '+(n-right-blank===1?'one':'ones')+' before you open the model answer.');
+    }
+    if(b.id==='clearAll'){ if(!confirmClear()) return; st={}; save(); fields.forEach(function(f){ f.value=''; f.classList.remove('ok','no'); });
+      document.querySelectorAll('.res').forEach(function(r){ r.textContent=''; }); }
+  });
+  /* two-tap clear instead of a browser confirm() dialog */
+  var armed=false, armT=null, clr=document.getElementById('clearAll');
+  function confirmClear(){ if(armed){ armed=false; clr.textContent='Clear my answers'; return true; }
+    armed=true; clr.textContent='Tap again to clear everything'; clearTimeout(armT); armT=setTimeout(function(){ armed=false; clr.textContent='Clear my answers'; },3000); return false; }
+  document.querySelectorAll('button[data-show]').forEach(function(b){ b.setAttribute('data-orig',b.textContent); b.setAttribute('aria-expanded','false'); });
+})();
+</script>
+</body></html>

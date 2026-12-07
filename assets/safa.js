@@ -2,7 +2,8 @@
    Usage on any page:
      <link rel="stylesheet" href="../../assets/safa-nav.css">   (nav chrome only — safe on any page)
      <link rel="stylesheet" href="../../assets/safa.css">       (full SAFA page styling — study pages and hubs only)
-     <body data-mod="4" data-page="notes">   data-mod optional; data-page = a key in MODS[n].pages, "hub", "home", "wordbank" or "exam";
+     <body data-mod="4" data-page="notes">   data-mod optional; data-page = a key in MODS[n].pages, "hub", "home" or "wordbank";
+     <body data-exam="quiz-3" data-page="mock"> exam/quiz review pages: data-exam = a key in EXS, data-page = "hub" or a key in its pages;
                                              data-label overrides the breadcrumb label; data-nav-theme="dark" for always-dark pages
      <script src="../../assets/safa.js" defer></script>
    Builds: sticky top bar, module sheet, breadcrumb + chip strip, footer. Nothing else on the page changes. */
@@ -34,10 +35,19 @@
     {n:13,t:'Windows',soon:true},
     {n:'LG',t:'Landing Gear · Tundra Tires & Skis',soon:true}
   ];
-  var WB = 'asys245/module-1/02_Word_Bank.html', EX = 'asys245/exam-1/';
+  /* Exams and Quizzes: review built for one quiz or exam. Newest first. hub:true = the set has its own index page. */
+  var EXS = [
+    {k:'quiz-3',n:'Q3',nav:'Quiz 3 review',short:'Quiz 3',t:'Quiz 3 · Performance & Weight & Balance',dir:'asys245/quiz-3/',hub:true,pages:[
+      ['mock','Practice quizzes','01_Practice_Quizzes_Quiz3.html'],['cards','Cards','02_Flashcards_Quiz3.html'],['review','Review assignment','03_Study_Review_Quiz3.html']]},
+    {k:'exam-1',n:'E1',nav:'Exam 1 mock exams',short:'Exam 1',t:'Exam 1 · Modules 1–6',dir:'asys245/exam-1/',hub:false,pages:[
+      ['mock','Mock exams',''],['cards','Final exam cards','03_Flashcards_Final.html']]}
+  ];
+  var WB = 'asys245/module-1/02_Word_Bank.html', EXH = '#exams';
   var b = document.body, modN = b.getAttribute('data-mod'), page = b.getAttribute('data-page')||'';
   var mod = null; MODS.forEach(function(m){ if(String(m.n)===String(modN)) mod=m; });
-  var isWB = page==='wordbank', isEX = page==='exam', isHub = page==='hub'||page==='home';
+  var exK = b.getAttribute('data-exam')||(page==='exam'?'exam-1':''), ex = null; EXS.forEach(function(x){ if(x.k===exK) ex=x; });
+  if(ex && page==='exam') page='mock';
+  var isWB = page==='wordbank', isHub = page==='hub'||page==='home';
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
   var MENU='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
   var X='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -53,7 +63,8 @@
   var items='<div class="grp">Course</div>';
   items+='<a href="'+ROOT+'"'+(page==='home'?' class="on" aria-current="page"':'')+'><span class="n">⌂</span>All modules</a>';
   items+='<a href="'+ROOT+WB+'"'+(isWB?' class="on" aria-current="page"':'')+'><span class="n">WB</span>Word Bank</a>';
-  items+='<a href="'+ROOT+EX+'"'+(isEX?' class="on" aria-current="page"':'')+'><span class="n">EX</span>Exam 1 mock exams</a>';
+  items+='<div class="grp">Exams and Quizzes</div>';
+  EXS.forEach(function(x){ items+='<a href="'+ROOT+x.dir+'"'+(ex&&ex.k===x.k?' class="on"':'')+'><span class="n">'+x.n+'</span>'+esc(x.nav)+'</a>'; });
   items+='<div class="grp">Modules</div>';
   MODS.forEach(function(m){
     if(m.soon) items+='<a class="soon" aria-disabled="true"><span class="n">'+m.n+'</span>'+esc(m.t)+'<span class="soonpill">soon</span></a>';
@@ -66,7 +77,7 @@
   d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
 
   /* breadcrumb + chip strip, directly under the bar */
-  if(mod||isWB||isEX){
+  if(mod||isWB||ex){
     var sub=document.createElement('div'); sub.className='s-sub'+(isHub?' narrow':'');
     var parts='<a href="'+ROOT+'">Modules</a>';
     if(mod){
@@ -76,12 +87,21 @@
         var cur=null; mod.pages.forEach(function(p){ if(p[0]===page) cur=p; });
         parts+='<a href="'+ROOT+mod.dir+'">Mod '+mod.n+'</a><span class="sep" aria-hidden="true">›</span><span class="here">'+esc(b.getAttribute('data-label')||(cur?cur[1]:'Study'))+'</span>';
       }
-    } else parts+='<span class="sep" aria-hidden="true">›</span><span class="here">'+(isEX?'Exam 1 mock exams':'Word Bank')+'</span>';
+    } else if(ex){
+      var excur=null; ex.pages.forEach(function(p){ if(p[0]===page) excur=p; });
+      parts+='<span class="sep" aria-hidden="true">›</span><a href="'+ROOT+EXH+'">Exams &amp; Quizzes</a><span class="sep" aria-hidden="true">›</span>';
+      if(page==='hub') parts+='<span class="here">'+esc(ex.t)+'</span>';
+      else parts+=(ex.hub?'<a href="'+ROOT+ex.dir+'">'+esc(ex.short)+'</a>':'<span>'+esc(ex.short)+'</span>')+'<span class="sep" aria-hidden="true">›</span><span class="here">'+esc(b.getAttribute('data-label')||(excur?excur[1]:'Review'))+'</span>';
+    } else parts+='<span class="sep" aria-hidden="true">›</span><span class="here">Word Bank</span>';
     var html='<div class="in"><nav class="s-crumb" aria-label="Breadcrumb">'+parts+'</nav>';
     if(mod && page!=='hub'){
       html+='<nav class="s-chips" aria-label="Study sets in this module"><a href="'+ROOT+mod.dir+'">Mod '+mod.n+' home</a>';
       mod.pages.forEach(function(p){ html+='<a href="'+ROOT+mod.dir+p[2]+'"'+(p[0]===page?' class="on" aria-current="page"':'')+'>'+esc(p[1])+'</a>'; });
       html+='<a href="'+ROOT+WB+'">Word Bank</a></nav>';
+    } else if(ex && page!=='hub'){
+      html+='<nav class="s-chips" aria-label="Study sets for '+esc(ex.short)+'">'+(ex.hub?'<a href="'+ROOT+ex.dir+'">'+esc(ex.short)+' home</a>':'');
+      ex.pages.forEach(function(p){ html+='<a href="'+ROOT+ex.dir+p[2]+'"'+(p[0]===page?' class="on" aria-current="page"':'')+'>'+esc(p[1])+'</a>'; });
+      html+='<a href="'+ROOT+EXH+'">All exams &amp; quizzes</a></nav>';
     }
     sub.innerHTML=html+'</div>';
     h.insertAdjacentElement('afterend',sub);

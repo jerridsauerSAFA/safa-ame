@@ -1,0 +1,443 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Quiz 3 Practice Quizzes · ASYS 245</title>
+<meta name="description" content="Three 20-question practice quizzes for ASYS 245 Quiz 3 (performance and weight and balance), with results by module and the notes sections to study next.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;500;600&display=swap">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ASYS 245"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="stylesheet" href="../../assets/safa-nav.css">
+<link rel="stylesheet" href="../../assets/safa-touch.css">
+<link rel="stylesheet" href="../../assets/safa.css">
+<style>
+/* module identity colours (validated categorical set, light + dark) — colour follows the module, never its rank */
+.exam{--m5:#e87ba4;--m6:#008300;--m7:#2a78d6}
+@media(prefers-color-scheme:dark){.exam{--m5:#d55181;--m6:#008300;--m7:#3987e5}}
+.exam .case{border-left:4px solid var(--gold);background:var(--card-2);border-radius:var(--radius-s);padding:12px 14px;margin:6px 0 12px;font-size:.95rem;color:var(--ink)}
+.exam .case b{display:block;font:700 1.1rem/1.2 var(--display);margin-bottom:2px}
+#paper .pcase{border:1px solid #bbb;border-left:4px solid #d8b358;padding:6px 10px;margin:10px 0 8px;font-size:13px;break-inside:avoid}
+.exam [hidden]{display:none!important}
+.exam .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:0 0 12px}
+.exam .how ul{margin:.2rem 0 0;padding-left:1.1rem;color:var(--ink-2)}
+.exam .how li{margin:.15rem 0}
+.exam .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.exam .btns button{flex:1 1 auto}
+.exam button.link{background:none;border:0;min-height:44px;padding:0 4px;color:var(--gold-deep);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+/* exam cards */
+.exam .xgrid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:700px){.exam .xgrid{grid-template-columns:repeat(3,1fr)}}
+.exam .xcard{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 10px}
+.exam .xcard b.t{font:700 1.45rem/1.1 var(--display)}
+.exam .xcard .meta{margin:.15rem 0 .5rem}
+.exam .xcard .hist{font-size:.92rem;color:var(--ink-2);margin:0;min-height:1.4em}
+.exam .xcard .hist b{color:var(--ink)}
+.exam .xcard .resume{margin-top:10px;padding:10px 12px;border-radius:var(--radius-s);background:color-mix(in srgb,var(--gold) 14%,var(--card));border:1px solid var(--gold);font-size:.9rem}
+.exam .xcard .links{display:flex;flex-wrap:wrap;gap:0 10px;margin-top:auto;padding-top:4px}
+/* running exam */
+html.running{scroll-padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px) + 76px)}
+.exam .xbar{position:sticky;top:calc(var(--nav-h) + env(safe-area-inset-top,0px));z-index:50;background:var(--bg);margin:0 -16px 12px;padding:8px 16px 0;border-bottom:1px solid var(--line)}
+@media(min-width:720px){.exam .xbar{margin:0 -24px 12px;padding:8px 24px 0}}
+.exam .xbar .in{display:flex;align-items:center;gap:10px;max-width:720px;margin:0 auto}
+.exam .xbar .ttl{font:700 1.2rem/1 var(--display);white-space:nowrap}
+.exam .xbar .cnt{font-size:.88rem;color:var(--ink-2);white-space:nowrap}
+.exam .xbar .clock{margin-left:auto;font:600 1rem var(--font);font-variant-numeric:tabular-nums;padding:4px 8px;border-radius:6px;background:var(--card-2)}
+.exam .xbar .clock.low{background:var(--bad-bg);color:var(--bad)}
+.exam .xbar button{min-height:40px;padding:0 14px}
+.exam .xprog{height:3px;background:var(--line);margin:8px -16px 0}
+@media(min-width:720px){.exam .xprog{margin:8px -24px 0}}
+.exam .xprog i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+.exam .rules{font-size:.92rem}
+.exam fieldset.q,.exam section.q{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:14px 14px 10px;margin:0 0 12px;min-width:0}
+.exam .q legend,.exam .q .qhead{padding:0;margin:0 0 10px;font-weight:500;color:var(--ink);line-height:1.45}
+.exam .q legend{float:left;width:100%}
+.exam .q legend+*{clear:both}
+.exam .qn{font-weight:700;margin-right:.35em;font-variant-numeric:tabular-nums}
+.exam label.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin:0 0 6px;min-height:44px;border:1px solid var(--line);border-radius:var(--radius-s);cursor:pointer;line-height:1.4}
+.exam label.opt:hover{border-color:var(--line-2)}
+.exam label.opt input{position:absolute;opacity:0;pointer-events:none}
+.exam label.opt .l{font-weight:700;min-width:1.4em;color:var(--ink-2)}
+.exam label.opt:has(input:checked){border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--card));box-shadow:inset 0 0 0 1px var(--gold)}
+.exam label.opt:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
+.exam .bank{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 10px}
+.exam .bank li{border:1px solid var(--line-2);border-radius:999px;padding:4px 10px;font-size:.9rem;background:var(--card-2)}
+.exam .bank li b{margin-right:.35em}
+.exam .mrow{display:grid;grid-template-columns:auto 1fr auto;gap:8px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.exam .mrow select{min-height:44px;min-width:72px;font:600 1rem var(--font);border-radius:var(--radius-s);border:1px solid var(--line-2);background:var(--card);color:var(--ink);padding:0 8px}
+.exam .mrow select.set{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.exam .list input{display:block;width:100%;min-height:44px;margin:0 0 8px;padding:0 12px;font:1rem var(--font);border:1px solid var(--line-2);border-radius:var(--radius-s);background:var(--card);color:var(--ink)}
+.exam figure.fig{margin:0 0 12px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.exam figure.fig svg{display:block;width:100%;max-width:560px;margin:0 auto}
+.exam .finish{padding:16px 18px}
+.exam .finish p{margin:.2rem 0 .6rem}
+.exam .jump a{display:inline-block;min-width:44px;min-height:36px;line-height:36px;text-align:center;margin:0 6px 6px 0;border:1px solid var(--line-2);border-radius:var(--radius-s);text-decoration:none;font-weight:600}
+/* results */
+.exam .hero{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 18px;margin:.2rem 0 .4rem}
+.exam .hero .big{font:700 4rem/0.9 var(--display)}
+.exam .hero .big small{font-size:1.6rem;color:var(--ink-3)}
+.exam .hero .sub{color:var(--ink-2);font-size:.95rem;padding-bottom:6px}
+.exam .verdict{color:var(--ink);font-size:1.02rem;max-width:60ch}
+.exam .chart{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:center}
+@media(min-width:640px){.exam .chart{grid-template-columns:220px minmax(0,1fr)}}
+.exam .dwrap{position:relative;width:220px;max-width:100%;margin:0 auto}
+.exam .dwrap svg{display:block;width:100%;height:auto;overflow:visible}
+.exam .dwrap .sl{cursor:pointer;transition:opacity .15s}
+.exam .dwrap.focus .sl{opacity:.28}
+.exam .dwrap.focus .sl.on{opacity:1}
+.exam .ctitle{font-weight:600;margin:0 0 8px;color:var(--ink);text-align:center;min-height:2.9em;line-height:1.4}
+.exam .ctitle .meta{font-weight:400}
+@media(min-width:640px){.exam .ctitle{height:4.3em;min-height:0;overflow:hidden}}
+.exam table.mods{width:100%;border-collapse:collapse;font-size:.92rem;table-layout:fixed}
+.exam table.mods th:nth-child(2){width:4.2em}.exam table.mods th:nth-child(3){width:26%}
+.exam table.mods th,.exam table.mods td{border:0;background:none}
+.exam table.mods th{font:600 .74rem var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:0 6px 6px 0;border-bottom:1px solid var(--line)}
+.exam table.mods td{padding:8px 6px 8px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.exam table.mods tr.on td{background:color-mix(in srgb,var(--gold) 10%,var(--card))}
+.exam .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.exam .bar{display:block;height:8px;border-radius:4px;background:var(--card-2);min-width:60px;overflow:hidden}
+.exam .bar i{display:block;height:100%;border-radius:4px 0 0 4px}
+.exam .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.exam .pill{display:inline-block;font:600 .7rem var(--font);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--black);color:var(--gold);margin-left:6px;vertical-align:1px}
+.exam .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.exam .ok-t{color:var(--ok);font-weight:600}
+.exam .plan h3{font:700 1.15rem/1.2 var(--display);margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.exam .plan h3 .num{margin-left:auto;font:500 .88rem var(--font);color:var(--ink-3)}
+.exam .plan ul{list-style:none;margin:0 0 6px;padding:0}
+.exam .plan li{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line)}
+.exam .plan li a{flex:1;display:block;padding:10px 0;min-height:44px;text-decoration:none;font-weight:500}
+.exam .plan li a::after{content:" →";color:var(--gold-deep)}
+.exam .plan li .num{color:var(--bad);font-size:.85rem;font-weight:600}
+.exam .plan .more{font-size:.88rem;margin:.2rem 0 0}
+.exam .plan .more a{color:var(--gold-deep);font-weight:600}
+.exam .rev{border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:var(--radius);background:var(--card);padding:12px 14px;margin:0 0 10px}
+.exam .rev.good{border-left-color:var(--ok)}
+.exam .rev .rh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:6px}
+.exam .chip{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.exam .rev .stem{margin:0 0 8px;color:var(--ink);font-weight:500}
+.exam .rev p{margin:.2rem 0}
+.exam .rev .yours{color:var(--bad)}
+.exam .rev .right{color:var(--ok);font-weight:600}
+.exam .rev .why{color:var(--ink-2);font-size:.93rem;margin-top:6px}
+.exam .rev a.go{display:inline-block;margin-top:6px;min-height:44px;line-height:44px;font-weight:600;color:var(--gold-deep)}
+.exam .rev details{margin:6px 0}
+.exam .rev summary{cursor:pointer;color:var(--ink-2);font-size:.9rem;min-height:36px;line-height:36px}
+.exam .self{margin-top:8px;padding:10px 12px;border-radius:var(--radius-s);background:var(--card-2);font-size:.92rem}
+.exam .self .btns{margin-top:8px}
+.exam .self button.on{background:var(--black);color:var(--gold);border-color:var(--black)}
+.exam .key-list{margin:.2rem 0 0;padding-left:1.2rem}
+/* paper copy: always a white sheet */
+#paper{--dia-line:#333;--dia-fill:#f1f1ef;--dia-hi:#8a6d1e;--ink:#111;--ink-2:#333;--ink-3:#555;--card:#fff;--line:#bbb;background:#fff;color:#111;border:1px solid var(--line);border-radius:4px;padding:28px 30px;font-size:14px;line-height:1.45}
+#paper .ptools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+#paper .ptools button{color:#111;background:#fff;border-color:#bbb}
+#paper .ptools button.primary{background:#d8b358;border-color:#d8b358;color:#1a1300}
+#paper .plogos{display:flex;align-items:center;gap:16px;border-bottom:3px solid #d8b358;padding-bottom:12px;margin-bottom:14px}
+#paper .plogos img{height:46px;width:auto}
+#paper h1{font:700 1.9rem/1.05 var(--display);margin:0;color:#111}
+#paper h2.ph{font:700 1.2rem/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;color:#333;margin:.2rem 0 .8rem}
+#paper table.pinfo{border-collapse:collapse;margin:0 0 12px;font-size:13.5px}
+#paper table.pinfo td{padding:3px 14px 3px 0;vertical-align:top}
+#paper table.pinfo td:first-child{font-weight:700;white-space:nowrap}
+#paper .pnote{font-size:12px;color:#555;margin:0 0 14px}
+#paper .pchoose{font-weight:700;margin:12px 0 10px}
+#paper .pq{break-inside:avoid;margin:0 0 12px}
+#paper .pq ol{list-style:none;margin:4px 0 0 1.6em;padding:0}
+#paper .pq ol li{margin:1px 0}
+#paper .pq .blank{display:block;border-bottom:1px solid #999;height:22px;margin:0 0 4px 1.6em}
+#paper .pbank{margin:4px 0 6px 1.6em;columns:2;column-gap:24px}
+#paper figure{margin:6px 0 10px;break-inside:avoid}
+#paper figure svg{display:block;width:100%;max-width:470px;margin:0 auto}
+#paper .pkey{break-before:page;margin-top:24px;padding-top:12px;border-top:3px solid #d8b358}
+#paper .pkey table{border-collapse:collapse;width:100%;font-size:12.5px}
+#paper .pkey th,#paper .pkey td{border-bottom:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}
+#paper .pkey th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#555}
+@page{size:Letter;margin:.55in}
+@media print{
+  body.paper .sb,body.paper .s-sub,body.paper .sf{display:none!important}
+  body.paper main.exam>:not(#paper){display:none!important}
+  body.paper main.exam{padding:0;max-width:none}
+  #paper{border:0;padding:0;border-radius:0}
+  #paper .ptools{display:none}
+}
+</style>
+</head><body data-exam="quiz-3" data-page="mock"><main class="hub exam" id="top">
+
+<section id="v-home">
+<div class="e">Quiz 3 practice · Performance and Weight &amp; Balance</div>
+<h1>Practice Quizzes</h1>
+<p class="lead">Three 20-question practice quizzes in the same format as Quiz 3: true/false and multiple choice, 50 minutes. Each one ends with your score, a chart of where your marks went, and the exact sections of the notes to study next. Saves on this device.</p>
+<div class="card how"><b>Do them in order</b>
+<ul>
+<li><b>1 · Recall</b> — before you open the notes. Star anything you guessed and look it up after.</li>
+<li><b>2 · Cases</b> — climb runs, a weighing record, a wind tunnel and a load that moves. Have a calculator.</li>
+<li><b>3 · Mock</b> — after a day's gap, timed and closed-book. This is the dress rehearsal.</li>
+<li>You get about <b>2½ minutes a question</b>. Read every option — the wrong ones are often half right.</li>
+</ul></div>
+<h2>Pick a quiz</h2>
+<div class="xgrid" id="cards"></div>
+<p class="meta" style="margin-top:14px">Timed mode hands the quiz in at 50:00, the same time you get on Quiz 3. Practice mode has no clock. In the printed review booklet, Practice Quizzes 1 and 2 are short-answer; these online versions are multiple choice, so do both. SAFA practice material, not an official SAIT quiz. No question is copied from the real quiz.</p>
+</section>
+
+<section id="v-run" hidden></section>
+<section id="v-res" hidden></section>
+<section id="paper" hidden></section>
+
+<noscript><p class="card">The mock exams need JavaScript turned on.</p></noscript>
+</main>
+<script src="../../assets/safa.js" defer></script>
+<script>
+var EXAMS={"1": {"title": "Practice Quiz 1 · Recall", "short": "Recall", "qs": [{"t": "mcq", "m": 5, "s": 2, "q": "Vy is the climb speed that gains the most height in one minute.", "o": ["True", "False"], "c": 0, "why": "True. Best RATE of climb = height per unit of time (ft/min). Vx is best ANGLE = height per horizontal distance."}, {"t": "mcq", "m": 5, "s": 1, "q": "At the same true airspeed, a fairing's form drag is greater in the thinner air at altitude.", "o": ["True", "False"], "c": 1, "why": "False. Same speed and shape, thinner air = lower dynamic pressure = less form drag. Always check what the comparison holds the same."}, {"t": "mcq", "m": 7, "s": 2, "q": "With aft positive, a CG of −3 in sits 3 in forward of the datum.", "o": ["True", "False"], "c": 0, "why": "True. The minus sign just means forward of the datum. Whether −3 in is acceptable depends on the CG limits for that weight."}, {"t": "mcq", "m": 6, "s": 4, "q": "When the airflow over a wing first reaches Mach 1 at a single point, the aircraft itself is flying at Mach 1.", "o": ["True", "False"], "c": 1, "why": "False. That is critical Mach. The air over the wing is faster than the aircraft, so the free stream is still below Mach 1."}, {"t": "mcq", "m": 7, "s": 10, "q": "If the loaded CG is inside the limits, the aircraft must also be under its maximum weight.", "o": ["True", "False"], "c": 1, "why": "False. Weight and CG are two separate checks. A legal CG can come with an aircraft that is too heavy, and the other way round."}, {"t": "mcq", "m": 7, "s": 2, "q": "The reference plane that all longitudinal balance measurements start from is the ___, and it is set by the ___.", "o": ["CG · pilot", "datum · manufacturer", "main wheel centreline · AME", "MAC · Transport Canada"], "c": 1, "why": "The datum is an imaginary vertical plane the manufacturer chooses. Find it in the TCDS, AMM or POH."}, {"t": "mcq", "m": 5, "s": 6, "q": "An engine-off glide covers 4,500 ft horizontally for a 500 ft descent in still air. The glide ratio is:", "o": ["1:9", "4,000:1", "9:1", "0.9:1"], "c": 2, "why": "Horizontal ÷ vertical = 4,500 ÷ 500 = 9, written 9:1."}, {"t": "mcq", "m": 7, "s": 2, "q": "Using aft as positive, a tool kit centred 18 in forward of the datum has an arm of:", "o": ["−18 in", "+18 in", "−18 lb·in", "0 in"], "c": 0, "why": "Arm is a signed distance in inches, measured to the item's own CG. Forward = negative. (lb·in is a moment, not an arm.)"}, {"t": "mcq", "m": 6, "s": 4, "q": "Mach number is:", "o": ["true airspeed ÷ the speed of sound at sea level", "indicated airspeed ÷ 761 mph", "the speed of sound ÷ true airspeed", "true airspeed ÷ the local speed of sound"], "c": 3, "why": "Local, not sea level. 761 mph is only the standard sea-level value; the air the aircraft is in sets the speed of sound."}, {"t": "mcq", "m": 6, "s": 4, "q": "An aircraft holds the same true airspeed while the surrounding air gets colder. Its Mach number:", "o": ["falls", "rises", "stays the same", "drops to zero"], "c": 1, "why": "Sound travels more slowly in colder air. Same top number, smaller bottom number = higher Mach."}, {"t": "mcq", "m": 7, "s": 4, "q": "Where would you verify the published maximum take-off weight for a particular model?", "o": ["The equipment list and the journey log", "The component maintenance manual", "The AFM limitations and the TCDS", "The type's sales brochure"], "c": 2, "why": "Use the limitations in the applicable Aircraft Flight Manual and the Type Certificate Data Sheet. Match the model and configuration."}, {"t": "mcq", "m": 5, "s": 1, "q": "At the same weight and air density, a level aeroplane flies faster. Which drag falls?", "o": ["Skin-friction drag", "Form drag", "Interference drag", "Induced drag"], "c": 3, "why": "The wing needs a lower lift coefficient to carry the same weight, so induced drag falls. Parasite drag (the other three) rises."}, {"t": "mcq", "m": 7, "s": 1, "q": "A trainer is loaded more heavily, with the same CG and flap setting. Its 1 g stall speed:", "o": ["rises", "falls", "does not change", "changes only at altitude"], "c": 0, "why": "More weight needs more lift, so the wing reaches its maximum lift coefficient at a higher speed."}, {"t": "mcq", "m": 7, "s": 4, "q": "A maximum ramp weight is 24 lb more than the maximum take-off weight. That allowance covers:", "o": ["unusable fuel trapped in the lines", "fuel used for engine start, run-up and taxi", "the tow bar and wheel chocks", "the weight of the crew's headsets"], "c": 1, "why": "Fuel burned before the take-off roll. The actual weight still has to meet the limit at each stage."}, {"t": "mcq", "m": 6, "s": 4, "q": "761 mph — the speed of sound at standard sea level — is the same speed as about:", "o": ["761 kt", "875 kt", "575 kt", "661 kt"], "c": 3, "why": "1 kt = 1.15 mph, so 761 mph ≈ 661 kt. 575 kt is the speed of sound up around 35,000 ft, where it is colder."}, {"t": "mcq", "m": 6, "s": 5, "q": "Which two airflow regimes coexist over a wing in transonic flight?", "o": ["Subsonic and supersonic", "Laminar and turbulent", "Supersonic and hypersonic", "Supersonic only"], "c": 0, "why": "Transonic = a mixture. The air accelerates over the wing past Mach 1 while the free stream is still below it."}, {"t": "mcq", "m": 7, "s": 12, "q": "Where can you find out which optional avionics are installed on this particular aircraft?", "o": ["The type's sales brochure", "The Type Certificate Data Sheet", "Its current W&B report and equipment list", "The component maintenance manual"], "c": 2, "why": "The equipment list goes with the current W&B report, often in the AFM / POH W&B section. A brochure lists options for the type, not this aircraft."}, {"t": "mcq", "m": 6, "s": 5, "q": "Air crosses a normal shock wave. Which pair of changes is correct?", "o": ["Density down, velocity up", "Density up, velocity down", "Pressure down, temperature up", "Temperature down, velocity down"], "c": 1, "why": "The shock compresses the air: pressure, temperature and density all rise, and the flow slows from supersonic to subsonic."}, {"t": "mcq", "m": 7, "s": 5, "q": "A Canadian large aircraft with no approved fleet empty weight and balance control program must be reweighed:", "o": ["every year", "every three years", "only if the report is lost", "every five years, with an updated report"], "c": 3, "why": "Standard 625, Appendix C, item 9: every five years, and an updated W&B report."}, {"t": "mcq", "m": 6, "s": 6, "q": "Besides sweepback, which wing design feature suits transonic and supersonic flight?", "o": ["A thin wing with a sharp leading edge", "A thick wing with a blunt leading edge", "More dihedral", "Larger winglets"], "c": 0, "why": "Thin, sharp wings delay local acceleration and let the bow wave attach as an oblique shock — far less wave drag."}]}, "2": {"title": "Practice Quiz 2 · Cases", "short": "Cases", "qs": [{"t": "mcq", "m": 5, "s": 2, "q": "Which run gains height more quickly, and at what rate?", "o": ["Run B, at 840 ft/min", "Run A, at 20 ft/min", "Run A, at 900 ft/min", "Run B, at 25 ft/min"], "c": 2, "why": "Both runs last 60 s, so the rates are 900 and 840 ft/min. A climbs faster by the clock.", "case": "Case 1 · Two climb profiles. A simulator repeats a climb in still air at the same weight and configuration. Run A gains 900 ft in 60 s while travelling 4,500 ft horizontally. Run B gains 840 ft in 60 s over 3,360 horizontal ft."}, {"t": "mcq", "m": 5, "s": 2, "q": "How much height does each run gain per 100 ft of horizontal travel?", "o": ["A: 20 ft · B: 25 ft", "A: 25 ft · B: 20 ft", "A: 20 ft · B: 20 ft", "A: 900 ft · B: 840 ft"], "c": 0, "why": "A: 900 ÷ 4,500 × 100 = 20 ft. B: 840 ÷ 3,360 × 100 = 25 ft. B has the steeper path.", "case": "Case 1 · Two climb profiles. A simulator repeats a climb in still air at the same weight and configuration. Run A gains 900 ft in 60 s while travelling 4,500 ft horizontally. Run B gains 840 ft in 60 s over 3,360 horizontal ft."}, {"t": "mcq", "m": 5, "s": 2, "q": "Which run better represents the Vx objective?", "o": ["Run A — more height per minute", "Run A — it covers more ground", "Neither — Vx is measured against time", "Run B — more height per horizontal foot"], "c": 3, "why": "Vx = best angle = height per distance (B). Vy = best rate = height per time (A). Both statements can be true at once.", "case": "Case 1 · Two climb profiles. A simulator repeats a climb in still air at the same weight and configuration. Run A gains 900 ft in 60 s while travelling 4,500 ft horizontally. Run B gains 840 ft in 60 s over 3,360 horizontal ft."}, {"t": "mcq", "m": 5, "s": 6, "q": "A separate glide trial loses 600 ft over 5,400 horizontal ft. If the ratio holds, how far will it glide in still air from 1,000 ft above the surface?", "o": ["5,400 ft", "9,000 ft", "6,000 ft", "1,111 ft"], "c": 1, "why": "5,400 ÷ 600 = 9:1, so 1,000 ft × 9 = 9,000 ft horizontally.", "case": "Case 1 · Two climb profiles. A simulator repeats a climb in still air at the same weight and configuration. Run A gains 900 ft in 60 s while travelling 4,500 ft horizontally. Run B gains 840 ft in 60 s over 3,360 horizontal ft."}, {"t": "mcq", "m": 5, "s": 1, "q": "In level flight, speed increases while weight and density stay fixed (below compressibility speeds). The drag trends are:", "o": ["both rise", "induced drag rises; parasite drag falls", "induced drag falls; parasite drag rises", "both fall"], "c": 2, "why": "Lower lift coefficient = less induced drag. More dynamic pressure on the same shape = more parasite drag.", "case": "Case 1 · Two climb profiles. A simulator repeats a climb in still air at the same weight and configuration. Run A gains 900 ft in 60 s while travelling 4,500 ft horizontally. Run B gains 840 ft in 60 s over 3,360 horizontal ft."}, {"t": "mcq", "m": 7, "s": 5, "q": "By what date is the five-year reweigh due?", "o": ["12 May 2025", "12 May 2027", "12 May 2029", "12 May 2034"], "c": 2, "why": "12 May 2024 + 5 years. Prepare an updated W&B report too (Standard 625, Appendix C, item 9).", "case": "Case 2 · The weighing record. A Canadian large aeroplane is outside an approved fleet empty weight and balance control program. Its last scheduled weighing and report were completed on 12 May 2024. The aircraft-specific weighing sheet lists the flight manual at station +18 in and excludes loose tools. The manual weighs 3 lb. Aft is positive."}, {"t": "mcq", "m": 7, "s": 6, "q": "The manual is on the workbench and a spare wrench is in the cabin. What brings the configuration into agreement with the sheet?", "o": ["Put the manual aboard at +18 in and remove the wrench", "Leave both and correct the numbers afterwards", "Put the wrench at +18 in instead", "Remove both from the aircraft"], "c": 0, "why": "The weighing configuration must match the aircraft-specific sheet: listed items at their stations, loose tools out.", "case": "Case 2 · The weighing record. A Canadian large aeroplane is outside an approved fleet empty weight and balance control program. Its last scheduled weighing and report were completed on 12 May 2024. The aircraft-specific weighing sheet lists the flight manual at station +18 in and excludes loose tools. The manual weighs 3 lb. Aft is positive."}, {"t": "mcq", "m": 7, "s": 6, "q": "The manual is mistakenly left at +38 in instead of +18 in. Compared with the specified position, the recorded total moment is:", "o": ["60 lb·in too far forward", "20 lb·in too far aft", "unchanged, because the weight is the same", "60 lb·in too far aft"], "c": 3, "why": "3 lb × (38 − 18) in = 60 lb·in, aft. Total weight does not change — the same manual is aboard.", "case": "Case 2 · The weighing record. A Canadian large aeroplane is outside an approved fleet empty weight and balance control program. Its last scheduled weighing and report were completed on 12 May 2024. The aircraft-specific weighing sheet lists the flight manual at station +18 in and excludes loose tools. The manual weighs 3 lb. Aft is positive."}, {"t": "mcq", "m": 7, "s": 12, "q": "A brochure lists a radio as optional. Which record shows whether this radio is actually installed?", "o": ["The brochure itself", "The current equipment list with the W&B report", "The Type Certificate Data Sheet", "The component maintenance manual"], "c": 1, "why": "The equipment list goes with the aircraft's W&B report and is often kept in the AFM / POH. A brochure describes options for the type.", "case": "Case 2 · The weighing record. A Canadian large aeroplane is outside an approved fleet empty weight and balance control program. Its last scheduled weighing and report were completed on 12 May 2024. The aircraft-specific weighing sheet lists the flight manual at station +18 in and excludes loose tools. The manual weighs 3 lb. Aft is positive."}, {"t": "mcq", "m": 7, "s": 6, "q": "The scales are level, but a strong draft enters the hangar. What should you do before recording the readings?", "o": ["Average several readings", "Take the readings quickly before it gets worse", "Add the draft to the tare weight", "Close the doors and restore still air"], "c": 3, "why": "Moving air puts aerodynamic forces on the aircraft and changes the scale readings. Weigh in still air.", "case": "Case 2 · The weighing record. A Canadian large aeroplane is outside an approved fleet empty weight and balance control program. Its last scheduled weighing and report were completed on 12 May 2024. The aircraft-specific weighing sheet lists the flight manual at station +18 in and excludes loose tools. The manual weighs 3 lb. Aft is positive."}, {"t": "mcq", "m": 6, "s": 4, "q": "What is the free-stream Mach number for the 560 mph run?", "o": ["Mach 0.80", "Mach 0.74", "Mach 0.78", "Mach 1.25"], "c": 0, "why": "560 ÷ 700 = 0.80. Use the tunnel's local speed of sound. (560 ÷ 761 = 0.74 is the classic mistake.)", "case": "Case 3 · A wind-tunnel test. The local speed of sound is 700 mph. A straight-wing model first shows a sonic point at free-stream Mach 0.78. In the next run the tunnel speed is 560 mph, and a sensor over the wing reads local Mach 1.08 just ahead of a normal shock."}, {"t": "mcq", "m": 6, "s": 4, "q": "At a free-stream Mach of 0.74, how would you classify the flow over this model?", "o": ["Subsonic everywhere", "Transonic", "At critical Mach", "Supersonic"], "c": 0, "why": "0.74 is below this model's measured critical Mach of 0.78, so even the fastest local flow is subsonic.", "case": "Case 3 · A wind-tunnel test. The local speed of sound is 700 mph. A straight-wing model first shows a sonic point at free-stream Mach 0.78. In the next run the tunnel speed is 560 mph, and a sensor over the wing reads local Mach 1.08 just ahead of a normal shock."}, {"t": "mcq", "m": 6, "s": 5, "q": "The tunnel display says Mach 0.80 and the wing sensor says Mach 1.08. What explains both readings?", "o": ["One instrument is faulty", "The whole model is supersonic", "Transonic flow — the air speeds up over the wing past Mach 1 while the free stream stays below it", "The sensor is reading the speed of sound, not Mach"], "c": 2, "why": "They measure different places. Mixed subsonic and supersonic flow is the transonic regime.", "case": "Case 3 · A wind-tunnel test. The local speed of sound is 700 mph. A straight-wing model first shows a sonic point at free-stream Mach 0.78. In the next run the tunnel speed is 560 mph, and a sensor over the wing reads local Mach 1.08 just ahead of a normal shock."}, {"t": "mcq", "m": 6, "s": 5, "q": "Across the normal shock, which changes would you predict?", "o": ["Static pressure down, temperature down, speed up", "Static pressure up, temperature up, speed down", "Static pressure up, temperature down, speed down", "Static pressure down, temperature up, speed down"], "c": 1, "why": "A normal shock compresses the air from supersonic to subsonic: pressure and temperature up, speed down.", "case": "Case 3 · A wind-tunnel test. The local speed of sound is 700 mph. A straight-wing model first shows a sonic point at free-stream Mach 0.78. In the next run the tunnel speed is 560 mph, and a sensor over the wing reads local Mach 1.08 just ahead of a normal shock."}, {"t": "mcq", "m": 6, "s": 6, "q": "A swept version of the model first shows a sonic point at Mach 0.83. Why is that consistent with sweepback?", "o": ["Sweep raises the local speed of sound", "Sweep makes the model lighter", "Sweep stops the air accelerating over the wing", "Sweep reduces the flow component normal to the leading edge, so a higher Mach is needed to reach sonic flow"], "c": 3, "why": "Critical Mach rises from 0.78 to 0.83 because the wing \"feels\" a smaller part of the flow.", "case": "Case 3 · A wind-tunnel test. The local speed of sound is 700 mph. A straight-wing model first shows a sonic point at free-stream Mach 0.78. In the next run the tunnel speed is 560 mph, and a sensor over the wing reads local Mach 1.08 just ahead of a normal shock."}, {"t": "mcq", "m": 7, "s": 3, "q": "Before the move, what is the CG and does it pass?", "o": ["+41.5 in — outside the range", "+40.0 in — inside +38.0 to +41.0", "+4.0 in — forward of the range", "+38.0 in — on the forward limit"], "c": 1, "why": "CG = total moment ÷ total weight = 80,000 ÷ 2,000 = +40.0 in.", "case": "Case 4 · A case moves aft. A ground-training load totals 2,000 lb with a total moment of +80,000 lb·in, including a 100 lb case at +40 in. The case is moved to +70 in. Maximum weight is 2,050 lb, and the CG range at 2,000 lb is +38.0 to +41.0 in (inclusive). Aft is positive."}, {"t": "mcq", "m": 7, "s": 3, "q": "Moving the case from +40 in to +70 in changes the total moment by:", "o": ["+3,000 lb·in", "−3,000 lb·in", "+7,000 lb·in", "+30 lb·in"], "c": 0, "why": "100 lb × (+30 in) = +3,000 lb·in. Moving weight aft adds positive moment.", "case": "Case 4 · A case moves aft. A ground-training load totals 2,000 lb with a total moment of +80,000 lb·in, including a 100 lb case at +40 in. The case is moved to +70 in. Maximum weight is 2,050 lb, and the CG range at 2,000 lb is +38.0 to +41.0 in (inclusive). Aft is positive."}, {"t": "mcq", "m": 7, "s": 10, "q": "After the move, what are the total weight and new CG?", "o": ["2,000 lb at +40.0 in — both checks pass", "2,100 lb at +41.5 in — both checks fail", "2,000 lb at +41.0 in — on the aft limit", "2,000 lb at +41.5 in — the CG check fails"], "c": 3, "why": "Weight is unchanged (2,000 lb, under 2,050). CG = 83,000 ÷ 2,000 = +41.5 in, 0.5 in aft of the limit.", "case": "Case 4 · A case moves aft. A ground-training load totals 2,000 lb with a total moment of +80,000 lb·in, including a 100 lb case at +40 in. The case is moved to +70 in. Maximum weight is 2,050 lb, and the CG range at 2,000 lb is +38.0 to +41.0 in (inclusive). Aft is positive."}, {"t": "mcq", "m": 7, "s": 1, "q": "A classmate wants to accept the load because there is 50 lb of weight capacity left. What is the problem?", "o": ["There is no problem — weight is the only limit that matters", "The local speed of sound will be too low", "The weight margin says nothing about balance; an aft CG reduces longitudinal stability", "The datum has moved aft with the case"], "c": 2, "why": "Weight and CG are separate checks. Too far aft compromises stability and pitch control.", "case": "Case 4 · A case moves aft. A ground-training load totals 2,000 lb with a total moment of +80,000 lb·in, including a 100 lb case at +40 in. The case is moved to +70 in. Maximum weight is 2,050 lb, and the CG range at 2,000 lb is +38.0 to +41.0 in (inclusive). Aft is positive."}, {"t": "mcq", "m": 7, "s": 10, "q": "The case is then moved from +70 in to +60 in. Does the loading now pass?", "o": ["No — CG is still +41.5 in", "Yes — CG +41.0 in, on the inclusive aft limit, and weight is still 2,000 lb", "No — the weight went up", "Yes — CG +40.0 in"], "c": 1, "why": "Moment drops by 100 × 10 = 1,000 → 82,000 ÷ 2,000 = +41.0 in. Inclusive limit, so it passes.", "case": "Case 4 · A case moves aft. A ground-training load totals 2,000 lb with a total moment of +80,000 lb·in, including a 100 lb case at +40 in. The case is moved to +70 in. Maximum weight is 2,050 lb, and the CG range at 2,000 lb is +38.0 to +41.0 in (inclusive). Aft is positive."}]}, "3": {"title": "Practice Quiz 3 · Mock", "short": "Mock", "qs": [{"t": "mcq", "m": 5, "s": 2, "q": "In still air, a pilot comparing height gained over the next half mile is assessing the VX climb objective.", "o": ["True", "False"], "c": 0, "why": "True. A fixed horizontal distance calls for the best climb angle — Vx. Vy is about height gained per unit of time."}, {"t": "mcq", "m": 5, "s": 1, "q": "A fairing's area and form-drag coefficient stay fixed. Lower air density increases its form drag at the same true airspeed.", "o": ["True", "False"], "c": 1, "why": "False. Same speed and shape, lower density = lower dynamic pressure = less form drag."}, {"t": "mcq", "m": 7, "s": 2, "q": "A negative CG arm by itself proves that an aircraft is outside its approved envelope.", "o": ["True", "False"], "c": 1, "why": "False. A negative sign only puts the CG forward of the datum. Whether it is acceptable depends on the published limits at that weight."}, {"t": "mcq", "m": 6, "s": 5, "q": "A wing can have a supersonic patch while the aircraft's free-stream Mach is 0.84.", "o": ["True", "False"], "c": 0, "why": "True. The wing speeds the air up locally. If critical Mach is below 0.84, part of the flow over the wing is already supersonic."}, {"t": "mcq", "m": 7, "s": 4, "q": "Fuel used between ramp loading and the start of the takeoff roll helps explain different published maximum weights for those stages.", "o": ["True", "False"], "c": 0, "why": "True. The ramp allowance covers fuel burned on start, run-up and taxi. Each stage has its own weight limit."}, {"t": "mcq", "m": 6, "s": 4, "q": "At fixed true airspeed, Mach number stays constant when the local speed of sound falls.", "o": ["True", "False"], "c": 1, "why": "False. Mach = true airspeed ÷ local speed of sound. Same top number, smaller bottom number = a higher Mach number."}, {"t": "mcq", "m": 5, "s": 6, "q": "Still air, 800 ft of height lost, 6,400 ft of horizontal travel. Which glide ratio describes this trial?", "o": ["1:8", "5,600:1", "8:1", "0.8:1"], "c": 2, "why": "Horizontal ÷ vertical = 6,400 ÷ 800 = 8, written 8:1. Horizontal always comes first."}, {"t": "mcq", "m": 5, "s": 1, "q": "During a level speed increase at fixed weight and air density, which drag component falls as the required lift coefficient decreases?", "o": ["Form drag", "Skin-friction drag", "Interference drag", "Induced drag"], "c": 3, "why": "Induced drag. Faster, the wing carries the same weight at a lower lift coefficient. The other three are parasite drag and rise with speed."}, {"t": "mcq", "m": 6, "s": 4, "q": "Three tunnel readings are taken below a wing's critical Mach number. Which observation fits all three?", "o": ["A sonic point exists on the wing in each run.", "Every local flow speed is below Mach 1.", "A normal shock terminates a supersonic patch.", "The free stream is above Mach 1."], "c": 1, "why": "Below critical Mach even the fastest air over the wing is subsonic. The first local sonic point is what marks critical Mach."}, {"t": "mcq", "m": 6, "s": 4, "q": "Which speed is closest to the speed of sound in air at standard sea-level temperature?", "o": ["761 mph", "661 mph", "701 mph", "861 mph"], "c": 0, "why": "About 761 mph at 15 °C. Careful: 661 is the same speed in knots, not mph."}, {"t": "mcq", "m": 6, "s": 6, "q": "A design change delays the first local sonic point. Which explanation best fits a swept wing?", "o": ["Sweep increases the speed of sound.", "Sweep reduces the weight the wing must support.", "Sweep stops local air accelerating over the wing.", "Sweep reduces the velocity component normal to the leading edge."], "c": 3, "why": "Only the part of the flow crossing the leading edge at right angles counts. Sweep shrinks it, so critical Mach goes up."}, {"t": "mcq", "m": 6, "s": 5, "q": "Behind a stationary normal shock, which change would a tunnel probe record?", "o": ["Static pressure down, temperature up, speed up", "Static pressure up, temperature down, speed up", "Static pressure up, temperature up, speed down", "Static pressure up, temperature up, speed up"], "c": 2, "why": "The shock squeezes the air: pressure up, temperature up, speed down (and density up)."}, {"t": "mcq", "m": 7, "s": 1, "q": "Two loading arrangements have the same weight. One puts the CG aft of the limit. Which is the main concern?", "o": ["Reduced longitudinal stability", "Lower local speed of sound", "Higher allowable takeoff weight", "A change in the aircraft datum"], "c": 0, "why": "An aft CG reduces longitudinal stability. Being under maximum weight cannot fix a balance problem."}, {"t": "mcq", "m": 7, "s": 1, "q": "The same aeroplane is tested in the same configuration, at the same CG position and under 1 g. How does a heavier test weight affect stall speed?", "o": ["It falls because the critical angle increases.", "It rises because the wing must produce more lift.", "It stays fixed because wing area is fixed.", "It changes only if the datum moves."], "c": 1, "why": "Heavier = more lift needed. The wing reaches its maximum lift coefficient at a higher speed, so the stall speed rises."}, {"t": "mcq", "m": 7, "s": 12, "q": "Which source identifies the exact equipment included in this particular aircraft's most recent empty weight?", "o": ["The engine overhaul manual", "A sales brochure for the aircraft type", "A generic component maintenance manual", "The aircraft-specific weight-and-balance report and equipment list"], "c": 3, "why": "The current W&B report and its equipment list record what is installed. They are often filed in the W&B section of the AFM / POH."}, {"t": "mcq", "m": 7, "s": 5, "q": "For a Canadian large aircraft outside an approved fleet empty weight and balance control program, when is the scheduled reweigh and report update required?", "o": ["Every 12 months", "Every five years", "Every three years", "Every ten years"], "c": 1, "why": "Every five years, with an updated report — Standard 625, Appendix C, item 9."}, {"t": "mcq", "m": 7, "s": 4, "q": "To confirm the certified maximum weights for a particular model, which pair of documents is appropriate?", "o": ["Flight manual and Type Certificate Data Sheet", "Parts catalogue and equipment list", "Journey log and radio installation guide", "Component manual and weighing invoice"], "c": 0, "why": "The AFM limitations and the TCDS hold the published limits for that model and configuration."}, {"t": "mcq", "m": 7, "s": 2, "q": "A manufacturer locates station zero behind the nose. What does station zero represent?", "o": ["The loaded CG position", "The front of the passenger cabin", "The reference datum plane", "The nose of every aircraft"], "c": 2, "why": "Station zero is the datum — the manufacturer's imaginary vertical reference. Where it sits differs between designs."}, {"t": "mcq", "m": 7, "s": 2, "q": "A component's centre is 24 in forward of station zero in an aft-positive system. Which entry belongs in the arm column?", "o": ["+24 in", "−24 in", "−24 lb·in", "+24 lb"], "c": 1, "why": "An arm is a signed distance in inches. Forward of the datum is negative."}, {"t": "mcq", "m": 7, "s": 6, "q": "The weighing sheet for a particular aircraft includes the flight manual in a document pocket at +22 in. Where should the manual be for that weighing?", "o": ["In the document pocket at +22 in", "On the workbench with the scale instructions", "At the datum for easier arithmetic", "On a seat at the measured CG"], "c": 0, "why": "Match the sheet. The manual's weight counts at its listed arm; anywhere else changes the measured moment."}]}};
+var FIGS={};
+var SECT={"5": {"1": "Three Phases & the Drag Curve", "2": "Climb: Best Angle vs Best Rate", "3": "Cruise: Power, Altitude & Fuel", "4": "The Power Curve & Descent", "6": "Glide & Range: Best L/D", "7": "Airspeed & the V-Speeds"}, "6": {"1": "The Boundary Layer", "2": "Stall & Stall Patterns", "3": "Vortex Generators", "4": "Mach Number & the Speed of Sound", "5": "Shock Waves, Transonic Flight & Shock Stall", "6": "Wings for High-Speed Flight"}, "7": {"1": "Why Weight & Balance Matters", "2": "Datum, Arm, Moment, CG", "3": "The Principle: Moments Sum to Zero", "4": "Weight Terms", "5": "The W&B Report & the Rules", "6": "Weighing: Equipment & Preparation", "7": "Fuel, Oil & Standard Weights", "8": "Worked Weighing: Empty Weight & CG", "9": "Lateral CG & Helicopters", "10": "CG Range, the Envelope & MAC", "11": "Equipment Changes: Amendments", "12": "Addendums, Ballast & the Equipment List"}};
+(function(){
+'use strict';
+var KEY='asys245-quiz3', MIN=50, IDS=['1','2','3'];
+var MODN={5:'Phases of Flight',6:'Stall & High-Speed Flight',7:'Weight & Balance'};
+function NQ(k){return points(k).length;}
+function caseBox(t){var m=/^(Case \d+ · [^.]+)\.\s*(.*)$/.exec(t);return '<div class="case">'+(m?'<b>'+esc(m[1])+'</b>'+esc(m[2]):esc(t))+'</div>';}
+var LET='abcd', MLET='ABCDEFGH';
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function notes(m,s){return '../module-'+m+'/01_Cornell_Notes_Module'+m+'.html'+(s?'#sec-'+s:'');}
+function cards(m){return '../module-'+m+'/03_Flashcards_Module'+m+'.html';}
+function secName(m,s){return (SECT[m]&&SECT[m][s])||('Section '+s);}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}}
+var ST=load(); ST.att=ST.att||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
+function mmss(sec){sec=Math.max(0,Math.round(sec));return Math.floor(sec/60)+':'+('0'+sec%60).slice(-2);}
+function day(ts){try{return new Date(ts).toLocaleDateString(undefined,{month:'short',day:'numeric'});}catch(e){return '';}}
+
+/* ---------- points: every scored item, numbered 1–30 ---------- */
+function points(k){var out=[],n=0;
+  EXAMS[k].qs.forEach(function(q,i){
+    if(q.t==='match') q.items.forEach(function(it,j){out.push({n:++n,i:i,j:j,m:q.m,s:it.s,t:'match'});});
+    else out.push({n:++n,i:i,m:q.m,s:q.s,t:q.t});
+  });return out;}
+/* each answer box can earn at most one idea, and each idea counts once */
+function listHits(q,arr){var used={},h=0;(arr||[]).forEach(function(a){if(!a||!a.trim())return;for(var j=0;j<q.kw.length;j++){if(!used[j]&&new RegExp(q.kw[j],'i').test(a)){used[j]=1;h++;break;}}});return h;}
+function grade(k,a){var qs=EXAMS[k].qs;return points(k).map(function(p){var q=qs[p.i];
+  if(p.t==='mcq'){p.given=a.ans[p.i];p.ok=p.given===q.c;}
+  else if(p.t==='match'){p.given=a.ans[p.i+'.'+p.j];p.ok=p.given===q.items[p.j].c;}
+  else{p.given=a.ans[p.i]||[];p.hits=listHits(q,p.given);var ov=a.ov&&a.ov[p.i];p.auto=p.hits>=q.need;p.ok=(ov===true||ov===false)?ov:p.auto;}
+  return p;});}
+function answered(p,a){var v=p.t==='match'?a.ans[p.i+'.'+p.j]:a.ans[p.i];
+  if(p.t==='list')return !!(v&&v.some(function(x){return x&&x.trim();}));return v!==undefined&&v!==null&&v!=='';}
+
+/* ---------- views ---------- */
+var tick=null,RES=null;
+function show(id){['v-home','v-run','v-res','paper'].forEach(function(v){$('#'+v).hidden=v!==id;});
+  document.documentElement.classList.toggle('running',id==='v-run');document.body.classList.toggle('paper',id==='paper');
+  if(id!=='v-run'&&tick){clearInterval(tick);tick=null;}
+  window.scrollTo(0,0);}
+
+function home(){
+  var h='';
+  IDS.forEach(function(k){var N=NQ(k);
+    var at=ST.att[k]||[],best=null,last=at[at.length-1];
+    at.forEach(function(x){if(!best||x.score>best.score)best=x;});
+    h+='<article class="xcard"><b class="t">'+esc(EXAMS[k].title)+'</b><div class="meta">'+N+' questions · 50 min · Mod 5–7</div>';
+    h+='<p class="hist">'+(last?'Best <b>'+best.score+'/'+N+'</b> · Last <b>'+last.score+'/'+N+'</b> on '+day(last.d)+(at.length>1?' · '+at.length+' tries':''):'Not tried yet')+'</p>';
+    if(ST.cur&&ST.cur.k===k){var c=ST.cur,done=points(k).filter(function(p){return answered(p,c);}).length;
+      var left=c.mode==='timed'?mmss((c.deadline-Date.now())/1000)+' left':'practice';
+      h+='<div class="resume">In progress: '+done+'/'+N+' answered · '+left+'. Starting a fresh attempt ends this one.<div class="btns"><button class="primary" data-resume="'+k+'">Resume</button></div></div>';}
+    h+='<div class="btns"><button class="'+(ST.cur&&ST.cur.k===k?'':'primary')+'" data-start="'+k+'" data-mode="timed">Start timed</button><button data-start="'+k+'" data-mode="practice">Practice</button></div>';
+    h+='<div class="links">'+(last?'<button class="link" data-last="'+k+'">Last results</button>':'')+'<button class="link" data-paper="'+k+'">Paper copy</button></div></article>';
+  });
+  $('#cards').innerHTML=h;
+  show('v-home');
+}
+
+/* ---------- running an exam ---------- */
+function fig(k){return '<figure class="fig">'+FIGS[EXAMS[k].fig]+'</figure>';}
+function run(){
+  var c=ST.cur,k=c.k,e=EXAMS[k],pts=points(k),h='',figDone=false,lastCase=null;
+  h+='<div class="xbar"><div class="in"><span class="ttl">Quiz '+k+' · '+esc(e.short)+'</span><span class="cnt" id="cnt"></span><span class="clock" id="clock"></span><button class="primary" id="sub" type="button">Hand in</button></div><div class="xprog"><i id="prog"></i></div></div>';
+  h+='<p class="rules"><b>Choose the best answer.</b> One mark each. '+(c.mode==='timed'?'The quiz hands itself in at 50:00.':'Practice mode — no clock.')+' Your answers save as you go.</p>';
+  var n=0;
+  e.qs.forEach(function(q,i){
+    if(q.fig&&!figDone){h+=fig(k);figDone=true;}
+    if(q.case&&q.case!==lastCase){h+=caseBox(q.case);lastCase=q.case;}
+    if(q.t==='mcq'){n++;
+      h+='<fieldset class="q" id="q'+n+'"><legend><span class="qn">'+n+'.</span>'+esc(q.q)+'</legend>';
+      q.o.forEach(function(o,x){h+='<label class="opt"><input type="radio" name="r'+i+'" value="'+x+'" data-k="'+i+'"'+(c.ans[i]===x?' checked':'')+'><span class="l">'+LET[x]+')</span><span class="t">'+esc(o)+'</span></label>';});
+      h+='</fieldset>';
+    } else if(q.t==='match'){var a=n+1,b=n+q.items.length;
+      h+='<section class="q match" id="q'+a+'"><p class="qhead"><span class="qn">'+a+'–'+b+'.</span>'+esc(q.q)+'</p><ul class="bank">';
+      q.o.forEach(function(o,x){h+='<li><b>'+MLET[x]+'</b>'+esc(o)+'</li>';});h+='</ul>';
+      q.items.forEach(function(it,j){n++;var v=c.ans[i+'.'+j];
+        h+='<div class="mrow" id="q'+n+'"><span class="qn">'+n+'.</span><label for="m'+i+'_'+j+'">'+esc(it.q)+'</label><select id="m'+i+'_'+j+'" data-k="'+i+'.'+j+'"'+(v!=null?' class="set"':'')+'><option value="">–</option>';
+        q.o.forEach(function(o,x){h+='<option value="'+x+'"'+(v===x?' selected':'')+'>'+MLET[x]+'</option>';});h+='</select></div>';});
+      h+='</section>';
+    } else {n++;var v=c.ans[i]||[];
+      h+='<fieldset class="q list" id="q'+n+'"><legend><span class="qn">'+n+'.</span>'+esc(q.q)+'</legend>';
+      for(var x=0;x<q.need;x++)h+='<input type="text" data-k="'+i+'" data-x="'+x+'" value="'+esc(v[x]||'')+'" placeholder="'+(x+1)+'." autocomplete="off" autocapitalize="sentences" aria-label="Answer '+(x+1)+'">';
+      h+='</fieldset>';
+    }
+  });
+  h+='<div class="card finish" id="finish"><p id="unans"></p><div class="jump" id="jump"></div><div class="btns"><button class="primary" id="sub2" type="button">Hand in and see results</button><button type="button" id="quit">Save and leave</button></div></div>';
+  $('#v-run').innerHTML=h; show('v-run');
+  var root=$('#v-run');
+  root.addEventListener('change',function(ev){var t=ev.target,k2=t.getAttribute('data-k');if(k2==null)return;
+    if(t.type==='radio')c.ans[k2]=+t.value;
+    else if(t.tagName==='SELECT'){if(t.value==='')delete c.ans[k2];else c.ans[k2]=+t.value;t.classList.toggle('set',t.value!=='');}
+    save();count();});
+  root.addEventListener('input',function(ev){var t=ev.target;if(t.type!=='text')return;var k2=t.getAttribute('data-k');
+    var arr=c.ans[k2]||[];arr[+t.getAttribute('data-x')]=t.value;c.ans[k2]=arr;save();count();});
+  root.addEventListener('click',function(ev){var a=ev.target.closest('[data-jump]');if(!a)return;ev.preventDefault();
+    var el=document.getElementById(a.getAttribute('data-jump'));if(el){el.scrollIntoView({block:'start'});var f=el.querySelector('input,select');if(f)f.focus({preventScroll:true});}});
+  $('#sub').addEventListener('click',function(){var u=count();if(u.length){$('#finish').scrollIntoView({behavior:'smooth',block:'start'});}else submit(false);});
+  $('#sub2').addEventListener('click',function(){submit(false);});
+  $('#quit').addEventListener('click',function(){save();home();});
+  count();clock();if(tick)clearInterval(tick);tick=setInterval(clock,1000);
+}
+function count(){var c=ST.cur,u=[];points(c.k).forEach(function(p){if(!answered(p,c))u.push(p.n);});
+  var N=NQ(c.k),done=N-u.length;$('#cnt').textContent=done+'/'+N;$('#prog').style.width=(done/N*100)+'%';
+  $('#unans').innerHTML=u.length?'<b>'+u.length+' not answered yet.</b> Tap a number to jump to it. A blank answer scores zero.':'<b>All '+N+' answered.</b> Hand it in when you are ready.';
+  $('#jump').innerHTML=u.map(function(n){return '<a href="#q'+n+'" data-jump="q'+n+'">'+n+'</a>';}).join('');
+  return u;}
+function clock(){var c=ST.cur;if(!c)return;var el=$('#clock');if(!el)return;
+  if(c.mode==='timed'){var left=(c.deadline-Date.now())/1000;el.textContent=mmss(left);el.classList.toggle('low',left<300);
+    if(left<=0){submit(true);}}
+  else{el.textContent=mmss((Date.now()-c.start)/1000);}}
+function start(k,mode){ST.cur={k:k,mode:mode,start:Date.now(),deadline:Date.now()+MIN*60000,ans:{}};save();run();}
+function submit(timedOut){var c=ST.cur;if(!c)return;
+  var used=c.mode==='timed'?Math.min(MIN*60,(Date.now()-c.start)/1000):(Date.now()-c.start)/1000;
+  var at={k:c.k,mode:c.mode,d:Date.now(),sec:Math.round(used),to:!!timedOut,ans:c.ans,ov:{}};
+  at.score=grade(c.k,at).filter(function(p){return p.ok;}).length;
+  (ST.att[c.k]=ST.att[c.k]||[]).push(at);if(ST.att[c.k].length>10)ST.att[c.k].shift();
+  ST.cur=null;save();results(c.k,ST.att[c.k].length-1);}
+
+/* ---------- results ---------- */
+function arc(R,r,a0,a1){var c=110,L=(a1-a0)>Math.PI?1:0;function p(rad,a){return (c+rad*Math.cos(a)).toFixed(2)+','+(c+rad*Math.sin(a)).toFixed(2);}
+  return 'M'+p(R,a0)+'A'+R+','+R+' 0 '+L+' 1 '+p(R,a1)+'L'+p(r,a1)+'A'+r+','+r+' 0 '+L+' 0 '+p(r,a0)+'Z';}
+function donut(parts,lost){var R=104,r=64,a0=-Math.PI/2,s='';
+  parts.forEach(function(p){var a1=a0+p.v/lost*2*Math.PI;if(parts.length===1)a1=a0+2*Math.PI-0.0005;
+    s+='<path class="sl" data-m="'+p.m+'" d="'+arc(R,r,a0,a1)+'" fill="var(--m'+p.m+')" stroke="var(--card)" stroke-width="2" stroke-linejoin="round"><title>Mod '+p.m+' '+esc(MODN[p.m])+': '+p.v+' lost</title></path>';a0=a1;});
+  s+='<text x="110" y="112" text-anchor="middle" font-family="Barlow Condensed,Inter,sans-serif" font-weight="700" font-size="46" fill="var(--ink)">'+lost+'</text>';
+  s+='<text x="110" y="136" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="var(--ink-2)">mark'+(lost===1?'':'s')+' lost</text>';
+  return '<svg viewBox="0 0 220 220" role="img" aria-label="Pie chart of lost marks by module">'+s+'</svg>';}
+function verdict(sc){if(sc>=18)return 'Quiz-ready on this set. Try a different practice quiz in timed mode to make sure it holds up.';
+  if(sc>=14)return 'Close. Work through the sections below, then retake this one or try another mock.';
+  return 'Start with the module at the top of the table. Read those sections, run its flashcards, then retake.';}
+function ansText(q,p,v){if(v==null||v==='')return null;if(p.t==='mcq')return LET[v]+') '+q.o[v];if(p.t==='match')return MLET[v]+' — '+q.o[v];return null;}
+function results(k,idx){
+  var at=ST.att[k][idx],e=EXAMS[k],g=grade(k,at),sc=g.filter(function(p){return p.ok;}).length,N=g.length,lost=N-sc;
+  at.score=sc;save();
+  var mods={};g.forEach(function(p){var m=mods[p.m]=mods[p.m]||{m:p.m,t:0,c:0,secs:{}};m.t++;if(p.ok)m.c++;else{m.secs[p.s]=(m.secs[p.s]||0)+1;}});
+  var list=Object.keys(mods).map(function(x){return mods[x];});
+  var sorted=list.slice().sort(function(a,b){return (a.c/a.t)-(b.c/b.t)||(b.t-b.c)-(a.t-a.c)||a.m-b.m;});
+  var h='<div class="e">'+esc(e.title)+' · results</div>';
+  h+='<div class="hero"><div class="big">'+sc+'<small> / '+N+'</small></div><div class="sub">'+Math.round(sc/N*100)+'% · '+mmss(at.sec)+' used · '+(at.mode==='timed'?'timed':'practice')+(at.to?' · time ran out':'')+'</div></div>';
+  h+='<p class="verdict">'+verdict(sc)+'</p>';
+  /* chart + table */
+  h+='<h2>Where your marks went</h2><div class="card chart">';
+  if(lost){var parts=list.filter(function(m){return m.t-m.c>0;}).sort(function(a,b){return a.m-b.m;}).map(function(m){return {m:m.m,v:m.t-m.c};});
+    h+='<div><p class="ctitle" id="tip" aria-live="polite">Lost marks by module<br><span class="meta">Tap a slice for details</span></p><div class="dwrap" id="dwrap">'+donut(parts,lost)+'</div></div>';}
+  else h+='<div style="text-align:center"><div class="big" style="font:700 3rem/1 var(--display)">'+N+'/'+N+'</div><p class="ok-t">Nothing lost. Try another practice quiz timed.</p></div>';
+  h+='<div><table class="mods"><thead><tr><th>Module · weakest first</th><th>Score</th><th><span class="vh">Percent right</span></th></tr></thead><tbody>';
+  sorted.forEach(function(m,ix){var miss=m.t-m.c,pc=Math.round(m.c/m.t*100);
+    h+='<tr data-m="'+m.m+'"><td><span class="sw" style="background:var(--m'+m.m+')"></span>Mod '+m.m+' · '+esc(MODN[m.m])+(ix===0&&miss?'<span class="pill">Study first</span>':'')+'</td><td class="num">'+m.c+'/'+m.t+(miss?'':' <span class="ok-t">✓</span>')+'</td><td><span class="bar" title="'+pc+'%"><i style="width:'+pc+'%;background:var(--m'+m.m+')"></i></span></td></tr>';});
+  h+='</tbody></table></div></div>';
+  /* study plan */
+  var weak=sorted.filter(function(m){return m.c<m.t;});
+  if(weak.length){h+='<h2>Study these sections next</h2><div class="card plan">';
+    weak.forEach(function(m,ix){h+='<h3'+(ix?' style="margin-top:14px"':'')+'><span class="sw" style="background:var(--m'+m.m+')"></span>Mod '+m.m+' · '+esc(MODN[m.m])+'<span class="num">'+(m.t-m.c)+' missed</span></h3><ul>';
+      Object.keys(m.secs).sort(function(a,b){return m.secs[b]-m.secs[a]||a-b;}).forEach(function(s){
+        h+='<li><a href="'+notes(m.m,s)+'">§'+s+' '+esc(secName(m.m,s))+'</a><span class="num">'+m.secs[s]+' missed</span></li>';});
+      h+='</ul><p class="more">Then: <a href="'+cards(m.m)+'">Mod '+m.m+' flashcards</a></p>';});
+    h+='</div>';}
+  /* review list */
+  var missed=g.filter(function(p){return !p.ok;});
+  h+='<h2>'+(missed.length?'Questions you missed ('+missed.length+')':'Every answer')+'</h2>';
+  if(missed.length)h+='<div class="btns" style="margin:0 0 10px"><button type="button" id="all">Show all '+N+' with answers</button></div>';
+  h+='<div id="revs">'+reviews(k,at,g,!missed.length)+'</div>';
+  h+='<div class="btns" style="margin-top:18px"><button class="primary" type="button" data-start="'+k+'" data-mode="'+at.mode+'">Retake Practice Quiz '+k+'</button>';
+  var nx={'1':'2','2':'3','3':'1'}[k];h+='<button type="button" data-start="'+nx+'" data-mode="timed">Try Practice Quiz '+nx+' timed</button><button type="button" id="back">All practice quizzes</button></div>';
+  $('#v-res').innerHTML=h;show('v-res');
+  wire(k,idx);
+}
+function reviews(k,at,g,all){var e=EXAMS[k],h='',figShown={};
+  g.forEach(function(p){if(p.ok&&!all)return;var q=e.qs[p.i];
+    var stem=p.t==='match'?q.items[p.j].q:q.q,why=p.t==='match'?q.items[p.j].why:q.why;
+    h+='<div class="rev'+(p.ok?' good':'')+'"><div class="rh"><span class="qn">Q'+p.n+'</span><span class="chip"><span class="sw" style="background:var(--m'+p.m+');margin:0"></span>Mod '+p.m+' · §'+p.s+' '+esc(secName(p.m,p.s))+'</span>'+(p.ok?'<span class="ok-t">✓ right</span>':'')+'</div>';
+    if(p.t==='match')h+='<p class="meta" style="margin:0 0 4px">Matching: '+esc(q.q.split('.')[0])+'.</p>';
+    if(q.case)h+='<details><summary>Show the case data</summary>'+caseBox(q.case)+'</details>';
+    h+='<p class="stem">'+esc(stem)+'</p>';
+    if(q.fig&&!p.ok)h+='<details><summary>Show Figure 1</summary>'+FIGS[e.fig]+'</details>';
+    if(p.t==='list'){
+      var mine=(p.given||[]).filter(function(x){return x&&x.trim();});
+      h+='<p><b>You wrote:</b> '+(mine.length?esc(mine.join(' · ')):'<span class="yours">nothing</span>')+'</p>';
+      h+='<p class="right">Accepted answers:</p><ul class="key-list">'+q.key.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';
+      var ov=at.ov&&at.ov[p.i];
+      h+='<div class="self">Auto-check found <b>'+p.hits+' of '+q.need+'</b> needed. Check your list against the key and mark it yourself:<div class="btns"><button type="button" data-ov="1" data-i="'+p.i+'"'+(ov===true?' class="on"':'')+'>I listed '+q.need+' correctly</button><button type="button" data-ov="0" data-i="'+p.i+'"'+(ov===false?' class="on"':'')+'>Not all '+q.need+'</button></div></div>';
+    } else {
+      var y=ansText(q,p,p.given),cIdx=p.t==='match'?q.items[p.j].c:q.c;
+      if(!p.ok)h+='<p class="yours">Your answer: '+(y?esc(y):'not answered')+'</p>';
+      h+='<p class="right">Correct: '+esc(ansText(q,p,cIdx))+'</p>';
+    }
+    h+='<p class="why">'+esc(why)+'</p><a class="go" href="'+notes(p.m,p.s)+'">Review Mod '+p.m+' §'+p.s+' in the notes →</a></div>';});
+  return h;}
+function wire(k,idx){var at=ST.att[k][idx],root=$('#v-res');
+  var all=$('#all');if(all)all.addEventListener('click',function(){var on=all.getAttribute('aria-pressed')!=='true';all.setAttribute('aria-pressed',on);
+    all.textContent=on?'Show only the ones I missed':'Show all '+points(k).length+' with answers';$('#revs').innerHTML=reviews(k,at,grade(k,at),on);});
+  RES={k:k,idx:idx};
+  var dw=$('#dwrap');if(!dw)return;var tip=$('#tip'),g=grade(k,at),TIP0=tip.innerHTML;
+  function focus(m){dw.classList.toggle('focus',!!m);$$('.sl',dw).forEach(function(s){s.classList.toggle('on',s.getAttribute('data-m')==m);});
+    $$('table.mods tr[data-m]',root).forEach(function(r){r.classList.toggle('on',r.getAttribute('data-m')==m);});
+    if(!m){tip.innerHTML=TIP0;return;}var lost=g.filter(function(p){return !p.ok;}).length,v=g.filter(function(p){return !p.ok&&p.m==m;}).length;
+    tip.innerHTML='<span class="sw" style="background:var(--m'+m+')"></span>Mod '+m+' · '+esc(MODN[m])+'<br><span class="meta">'+v+' of your '+lost+' lost mark'+(lost===1?'':'s')+' ('+Math.round(v/lost*100)+'%)</span>';}
+  $$('.sl',dw).forEach(function(s){var m=s.getAttribute('data-m');
+    s.addEventListener('pointerenter',function(ev){if(ev.pointerType==='mouse')focus(m);});
+    s.addEventListener('click',function(ev){ev.stopPropagation();focus(m);});});
+  dw.addEventListener('click',function(){focus(null);});
+  dw.addEventListener('pointerleave',function(ev){if(ev.pointerType==='mouse')focus(null);});
+  $$('table.mods tr[data-m]',root).forEach(function(r){var m=r.getAttribute('data-m');if(!dw.querySelector('.sl[data-m="'+m+'"]'))return;
+    r.addEventListener('pointerenter',function(ev){if(ev.pointerType==='mouse')focus(m);});
+    r.addEventListener('pointerleave',function(ev){if(ev.pointerType==='mouse')focus(null);});});
+}
+
+/* ---------- paper copy ---------- */
+function paper(k){var e=EXAMS[k],h='',n=0,figDone=false,key=[],lastCase=null,N=NQ(k);
+  h+='<div class="ptools"><button class="primary" type="button" id="pp">Print or save as PDF</button><button type="button" id="pb">Back to practice quizzes</button></div>';
+  h+='<div class="plogos"><img src="../../assets/sait-logo.png" alt="SAIT"><img src="../../assets/safa-black.png" alt="South Alberta Flight Academy"></div>';
+  h+='<h1>ASYS 245 Aircraft Systems 1</h1><h2 class="ph">Quiz 3 practice — '+esc(e.title)+'</h2>';
+  h+='<table class="pinfo"><tr><td>Duration:</td><td>50 minutes</td></tr><tr><td>Value:</td><td>'+N+' questions, each worth one point</td></tr><tr><td>Covers:</td><td>Performance (Modules 5–6) and Weight &amp; Balance (Module 7)</td></tr><tr><td>Name:</td><td>______________________________ &nbsp; Date: ______________ &nbsp; Score: ______ / '+N+'</td></tr></table>';
+  h+='<p class="pnote">A SAFA practice paper in Quiz 3\'s format — not an official SAIT quiz. The answer key is on the last page.</p><p class="pchoose">Choose the best answer.</p>';
+  e.qs.forEach(function(q,i){
+    if(q.fig&&!figDone){h+='<figure>'+FIGS[e.fig]+'</figure>';figDone=true;}
+    if(q.case&&q.case!==lastCase){h+='<div class="pcase">'+esc(q.case)+'</div>';lastCase=q.case;}
+    if(q.t==='mcq'){n++;h+='<div class="pq"><b>'+n+'.</b> '+esc(q.q)+'<ol>'+q.o.map(function(o,x){return '<li>'+LET[x]+') '+esc(o)+'</li>';}).join('')+'</ol></div>';
+      key.push([n,LET[q.c]+') '+q.o[q.c],q.m,q.s]);}
+    else if(q.t==='match'){var a=n+1,b=n+q.items.length;h+='<div class="pq"><b>'+a+'–'+b+'.</b> '+esc(q.q)+'<div class="pbank">'+q.o.map(function(o,x){return '<div><b>'+MLET[x]+'.</b> '+esc(o)+'</div>';}).join('')+'</div>';
+      q.items.forEach(function(it){n++;h+='<div style="margin:3px 0 3px 1.6em">______ <b>'+n+'.</b> '+esc(it.q)+'</div>';key.push([n,MLET[it.c]+' — '+q.o[it.c],q.m,it.s]);});h+='</div>';}
+    else{n++;h+='<div class="pq"><b>'+n+'.</b> '+esc(q.q);for(var x=0;x<q.need;x++)h+='<span class="blank"></span>';h+='</div>';
+      key.push([n,'Any '+q.need+': '+q.key.join('; '),q.m,q.s]);}
+  });
+  h+='<div class="pkey"><h2 class="ph">Answer key — '+esc(e.title)+'</h2><table><thead><tr><th>Q</th><th>Answer</th><th>Study</th></tr></thead><tbody>';
+  key.forEach(function(r){h+='<tr><td>'+r[0]+'</td><td>'+esc(r[1])+'</td><td>Mod '+r[2]+' §'+r[3]+' '+esc(secName(r[2],r[3]))+'</td></tr>';});
+  h+='</tbody></table></div>';
+  $('#paper').innerHTML=h;show('paper');
+  $('#pp').addEventListener('click',function(){window.print();});
+  $('#pb').addEventListener('click',function(){history.replaceState(null,'',location.pathname+location.search);home();});
+}
+
+/* ---------- routing ---------- */
+document.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-start'))start(b.getAttribute('data-start'),b.getAttribute('data-mode'));
+  else if(b.hasAttribute('data-resume'))run();
+  else if(b.hasAttribute('data-last')){var k=b.getAttribute('data-last');results(k,ST.att[k].length-1);}
+  else if(b.hasAttribute('data-ov')&&RES){var at=ST.att[RES.k][RES.idx];at.ov=at.ov||{};at.ov[b.getAttribute('data-i')]=b.getAttribute('data-ov')==='1';save();
+    var y=scrollY;results(RES.k,RES.idx);window.scrollTo(0,y);}
+  else if(b.id==='back')home();
+  else if(b.hasAttribute('data-paper')){history.replaceState(null,'','#paper-'+b.getAttribute('data-paper'));paper(b.getAttribute('data-paper'));}
+});
+function route(){var m=/^#paper-([123])$/.exec(location.hash);if(m){paper(m[1]);return;}
+  if(ST.cur&&ST.cur.mode==='timed'&&Date.now()>=ST.cur.deadline){submit(true);return;}
+  home();}
+addEventListener('hashchange',function(){var m=/^#paper-([123])$/.exec(location.hash);
+  if(m)paper(m[1]);else if(!$('#paper').hidden)home();});
+route();
+})();
+</script>
+</body></html>

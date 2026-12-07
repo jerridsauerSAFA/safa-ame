@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>ASYS 245 Quiz 3 · Flashcards</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+
+
+
+*{box-sizing:border-box}
+body{margin:0}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;text-wrap:balance;margin:0;line-height:1.05}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:700}
+.wrap{max-width:720px;margin:0 auto}
+.eyebrow{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:.85rem;color:var(--accent)}
+header.top{padding-block:2rem 1rem;border-bottom:2px solid var(--ink)}
+header.top p{margin:.25rem 0 0;color:var(--muted);max-width:60ch}
+.meta{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.8rem;color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem .8rem;align-items:center;padding-block:.8rem}
+.chip{font:600 .85rem var(--font);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:.3rem .7rem;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn{font:600 .9rem var(--font);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:.5rem .9rem;border-radius:4px;cursor:pointer}
+.btn.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ink)} .btn.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--ink)}
+.btn:focus-visible,.chip:focus-visible,.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stats{display:flex;gap:1rem 1.5rem;flex-wrap:wrap;font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--muted);padding-block:.3rem .8rem}
+.stats b{color:var(--ink);font-weight:500}
+.progress{height:6px;background:var(--cue);border-radius:3px;overflow:hidden;margin-bottom:1rem}
+.progress i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.card{display:flex;flex-direction:column;gap:.8rem;min-height:240px;width:100%;cursor:pointer;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);padding:1.2rem 1.4rem}
+.card .k{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.card .q{font-family:"Barlow Condensed",Arial,sans-serif;font-size:clamp(1.5rem,4.5vw,2.1rem);font-weight:700;line-height:1.15;text-wrap:balance;flex:1;display:flex;align-items:center}
+.card .ans{background:var(--cue);border-left:6px solid var(--accent);border-radius:6px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.5rem}
+.card .albl{font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.card .a{font-size:1.2rem;line-height:1.45;color:var(--ink)}
+.card .a b{font-weight:700}
+.f{font-family:"JetBrains Mono",monospace;color:var(--formula);background:var(--formula-bg);padding:.05em .35em;border-radius:3px;white-space:nowrap}
+.card .why{color:var(--muted);font-size:.95rem;border-top:1px dotted var(--line);padding-top:.5rem}
+.card .hint{font-size:.85rem;color:var(--muted);text-align:right}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-top:1rem}
+.actions .btn{flex:1 1 9rem;padding:.7rem 1rem;font-size:1rem}
+.kbd{font-family:"JetBrains Mono",monospace;font-size:.7rem;color:var(--muted);text-align:center;margin-top:.6rem}
+.done{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:2rem;text-align:center;box-shadow:var(--shadow)}
+.done h2{font-size:1.8rem}
+.done p{color:var(--muted)}
+.foot{font-size:.85rem;color:var(--muted);margin-top:2rem}
+
+#printset{display:none}
+@media print{
+ @page{size:letter;margin:.45in}
+ html,body{background:#fff!important;color:#000!important}
+ body.study-page>*:not(.wrap){display:none!important}
+ .wrap{max-width:none!important;padding:0!important;margin:0!important}
+ .wrap>*:not(#printset){display:none!important}
+ #printset{display:block;font:9.5pt/1.35 Inter,Arial,sans-serif;color:#000}
+ #printset .ph{display:flex;align-items:center;gap:12pt;border-bottom:2pt solid #0b0b0c;padding-bottom:6pt;margin-bottom:6pt}
+ #printset .ph img{height:30pt;width:auto}
+ #printset .ph .tt{flex:1}
+ #printset .ph b{display:block;font:700 17pt "Barlow Condensed",Arial,sans-serif}
+ #printset .ph span{font-size:8.5pt;color:#444}
+ #printset .how{font-size:8.5pt;color:#333;margin:0 0 8pt}
+ #printset h2{font:700 12pt "Barlow Condensed",Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;border-left:4pt solid #d8b358;padding-left:6pt;margin:10pt 0 4pt;break-after:avoid}
+ #printset .pc{display:grid;grid-template-columns:1fr 1fr;border:1pt solid #9aa5b1;border-top:0;break-inside:avoid}
+ #printset h2+.pc{border-top:1pt solid #9aa5b1}
+ #printset .pf,#printset .pb{padding:6pt 8pt;min-height:52pt}
+ #printset .pf{border-right:1pt dashed #9aa5b1;display:flex;flex-direction:column;justify-content:center}
+ #printset .pk{font:500 6.5pt "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:#666}
+ #printset .pf b{font:700 12pt/1.15 "Barlow Condensed",Arial,sans-serif}
+ #printset .pb small{display:block;color:#555;font-size:8pt;margin-top:2pt}
+ #printset .f{color:#000;background:#f1ece0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #printset .pfoot{font-size:7.5pt;color:#666;margin-top:8pt}
+}
+@media (prefers-reduced-motion:reduce){.progress i{transition:none}}
+</style>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ASYS 245"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="stylesheet" href="../../assets/safa-nav.css">
+<link rel="stylesheet" href="../../assets/safa-touch.css">
+<link rel="stylesheet" href="../../assets/safa.css">
+<meta name="theme-color" content="#0b0b0c">
+</head>
+<body class="study-page" data-exam="quiz-3" data-page="cards">
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Flashcards · ASYS 245 · Quiz 3 · Performance and Weight &amp; Balance</div>
+  <h1>Quiz 3 Cards</h1>
+  <p>The 36 study cards from the Quiz 3 review booklet. Say the answer out loud, then tap the card. Mark <b>Got it</b> or <b>Again</b> — missed cards come back until you get them twice. Card numbers match the booklet and the answer key. Progress saves on this device.</p>
+</header>
+<div class="bar" role="toolbar" aria-label="Card set">
+  <button class="chip" data-set="all" aria-pressed="true" type="button">All</button>
+  <button class="chip" data-set="term" aria-pressed="false" type="button">Terms</button>
+  <button class="chip" data-set="law" aria-pressed="false" type="button">Rules</button>
+  <button class="chip" data-set="number" aria-pressed="false" type="button">Numbers</button>
+  <button class="chip" data-set="apply" aria-pressed="false" type="button">Apply it</button>
+  <span style="flex:1"></span>
+  <button class="btn" id="print" type="button">Print cards</button>
+  <button class="btn" id="restart" type="button">Restart set</button>
+</div>
+<div class="bar" role="toolbar" aria-label="Module" style="padding-top:0">
+  <button class="chip" data-mod="all" aria-pressed="true" type="button">All modules</button>
+  <button class="chip" data-mod="5" aria-pressed="false" type="button">Mod 5 Climb &amp; glide</button>
+  <button class="chip" data-mod="6" aria-pressed="false" type="button">Mod 6 Stall &amp; high speed</button>
+  <button class="chip" data-mod="7" aria-pressed="false" type="button">Mod 7 W&amp;B</button>
+</div>
+<div class="stats"><span>Card <b id="pos">0</b> / <b id="tot">0</b></span><span>Mastered <b id="mast">0</b></span><span>To review <b id="rev">0</b></span></div>
+<div class="progress" aria-hidden="true"><i id="pbar"></i></div>
+
+<div id="scene">
+  <button class="card" id="card" type="button" aria-expanded="false" aria-controls="ans">
+    <div class="k" id="kfront"></div>
+    <div class="q" id="q"></div>
+    <div class="ans" id="ans" hidden><div class="albl">Answer</div><div class="a" id="a" aria-live="polite"></div><div class="why" id="why"></div></div>
+    <div class="hint" id="hint">Tap to show the answer</div>
+  </button>
+</div>
+<div class="actions" id="actions">
+  <button class="btn bad" id="again" type="button">Again</button>
+  <button class="btn ok" id="got" type="button">Got it</button>
+</div>
+<div class="kbd">Space = show answer · 1 = Again · 2 = Got it</div>
+<div class="done" id="done" hidden><h2>Set complete</h2><p id="doneMsg"></p><button class="btn" id="doneRestart" type="button">Go again</button></div>
+
+<section id="printset"></section>
+<p class="foot">From the Quiz 3 review package (study cards 01–36), checked against the Module 5, 6 and 7 notes on this site. Standard values (761 mph, the five-year reweigh) are as taught in the course — confirm against the manual and the CARs for real work.</p>
+</div>
+
+<script>
+var CARDS=[
+ {
+ "n": 1,
+ "m": 5,
+ "t": "term",
+ "q": "Two climbs reach the same height. Which speed gets there in the least time?",
+ "a": "<b>Vy — best rate of climb.</b>",
+ "w": "Compare altitude gained per minute."
+ },
+ {
+ "n": 2,
+ "m": 5,
+ "t": "term",
+ "q": "Which speed gains the most height before a fixed horizontal point in still air?",
+ "a": "<b>Vx — best angle of climb.</b>",
+ "w": "Compare altitude gained per unit of horizontal distance."
+ },
+ {
+ "n": 3,
+ "m": 5,
+ "t": "number",
+ "q": "In still air, a glider travels 6,000 ft horizontally while losing 750 ft. Glide ratio?",
+ "a": "<b>8:1</b> — 6,000 ÷ 750 = 8.",
+ "w": "Horizontal distance ÷ height lost, same units. Horizontal comes first."
+ },
+ {
+ "n": 4,
+ "m": 5,
+ "t": "law",
+ "q": "Why does induced drag fall as a level aeroplane flies faster (same weight, same air density)?",
+ "a": "The wing needs a <b>lower lift coefficient</b> to carry the same weight, so <b>induced drag decreases</b>.",
+ "w": "Induced drag is the drag that comes with making lift."
+ },
+ {
+ "n": 5,
+ "m": 5,
+ "t": "term",
+ "q": "Name the drag caused by pressure differences around a blunt shape. Which drag family includes it?",
+ "a": "<b>Form drag</b> — part of <b>parasite drag</b>, with skin-friction and interference drag.",
+ "w": "Parasite drag = all the drag that is not from making lift."
+ },
+ {
+ "n": 6,
+ "m": 5,
+ "t": "apply",
+ "q": "A fixed fairing is tested at the same true airspeed and drag coefficient in less dense air. Its form drag?",
+ "a": "<b>Decreases.</b> Same speed and shape, lower density = lower dynamic pressure.",
+ "w": "Always identify what the comparison holds constant. Altitude does not add form drag."
+ },
+ {
+ "n": 7,
+ "m": 6,
+ "t": "law",
+ "q": "How do you calculate Mach number from two speeds?",
+ "a": "<span class=\"f\">M = TAS ÷ local speed of sound</span> — <b>true airspeed ÷ the local speed of sound</b>.",
+ "w": "Same units for both. The ratio has no units. Local, not the sea-level value."
+ },
+ {
+ "n": 8,
+ "m": 6,
+ "t": "number",
+ "q": "Speed of sound at sea level in a standard atmosphere (course value)?",
+ "a": "About <b>761 mph</b> at <b>15 °C</b> (≈ 661 kt).",
+ "w": "Local air temperature sets the value anywhere else. 661 is knots, not mph."
+ },
+ {
+ "n": 9,
+ "m": 6,
+ "t": "law",
+ "q": "At a fixed true airspeed, the surrounding air gets colder. Mach number?",
+ "a": "<b>Increases.</b> Sound travels more slowly in colder air, so the bottom of the fraction gets smaller.",
+ "w": "Same TAS up high (cold) = a higher Mach number."
+ },
+ {
+ "n": 10,
+ "m": 6,
+ "t": "term",
+ "q": "What first happens when an aircraft reaches its critical Mach number?",
+ "a": "Airflow at one point on the aircraft <b>first reaches local Mach 1</b>.",
+ "w": "The free stream can still be well below Mach 1."
+ },
+ {
+ "n": 11,
+ "m": 6,
+ "t": "apply",
+ "q": "A wing's critical Mach is 0.76. What do you expect at free-stream Mach 0.70?",
+ "a": "<b>Subsonic flow everywhere</b> around the wing.",
+ "w": "Below critical Mach, even the fastest local flow has not reached Mach 1."
+ },
+ {
+ "n": 12,
+ "m": 6,
+ "t": "term",
+ "q": "Which flow pattern identifies the transonic regime?",
+ "a": "<b>Subsonic and supersonic regions together</b> — a mixture.",
+ "w": "The course range: from critical Mach to roughly Mach 1.3."
+ },
+ {
+ "n": 13,
+ "m": 6,
+ "t": "law",
+ "q": "Why can sweeping a wing raise the Mach number at which sonic flow first appears?",
+ "a": "Sweep <b>reduces the component of the flow perpendicular to the leading edge</b>.",
+ "w": "So sonic flow begins at a higher aircraft Mach number — critical Mach goes up."
+ },
+ {
+ "n": 14,
+ "m": 6,
+ "t": "law",
+ "q": "Across a normal shock, how do static pressure, static temperature and airflow speed change?",
+ "a": "<b>Pressure up, temperature up, speed down</b> (density up too).",
+ "w": "The air is compressed from supersonic to subsonic across the shock."
+ },
+ {
+ "n": 15,
+ "m": 6,
+ "t": "term",
+ "q": "What extra drag rises sharply as shock waves develop in transonic flow?",
+ "a": "<b>Wave drag.</b>",
+ "w": "Compression and losses across the shocks give a steep rise in drag."
+ },
+ {
+ "n": 16,
+ "m": 6,
+ "t": "term",
+ "q": "How can a shock cause a wing to lose lift?",
+ "a": "The pressure rise across the shock <b>separates the boundary layer</b> — a <b>shock stall</b>.",
+ "w": "A stall caused by speed, not by a high angle of attack."
+ },
+ {
+ "n": 17,
+ "m": 6,
+ "t": "law",
+ "q": "During a low-speed test, what triggers an aerodynamic stall?",
+ "a": "<b>Exceeding the critical angle of attack.</b> Separation grows and lift falls.",
+ "w": "Stall speed depends on the conditions (weight, configuration) — the angle is what stalls the wing."
+ },
+ {
+ "n": 18,
+ "m": 6,
+ "t": "law",
+ "q": "How do small vortex generators help delay flow separation?",
+ "a": "They <b>mix faster-moving air into the slow boundary layer</b> near the surface.",
+ "w": "The added momentum helps the flow stay attached."
+ },
+ {
+ "n": 19,
+ "m": 7,
+ "t": "law",
+ "q": "A load is added with the CG held in the same place. How does the 1 g stall speed change?",
+ "a": "<b>It increases.</b> More lift is needed, so the wing reaches its maximum lift coefficient at a higher speed.",
+ "w": "Same configuration, heavier aircraft = higher stall speed."
+ },
+ {
+ "n": 20,
+ "m": 7,
+ "t": "apply",
+ "q": "A loaded aeroplane is below its maximum weight. What other loading limit still needs checking?",
+ "a": "Its <b>loaded CG</b> against the <b>forward and aft limits</b> for that weight and configuration.",
+ "w": "Weight and CG are two separate checks."
+ },
+ {
+ "n": 21,
+ "m": 7,
+ "t": "law",
+ "q": "Why can an excessively aft CG cause a handling problem?",
+ "a": "It <b>reduces longitudinal stability</b>.",
+ "w": "The aeroplane has less tendency to return to its trimmed angle of attack after a disturbance."
+ },
+ {
+ "n": 22,
+ "m": 7,
+ "t": "law",
+ "q": "What handling problem can occur if the CG is too far forward?",
+ "a": "<b>Not enough nose-up elevator authority</b> to rotate or flare.",
+ "w": "A heavily nose-loaded aircraft can also hurt landing performance."
+ },
+ {
+ "n": 23,
+ "m": 7,
+ "t": "term",
+ "q": "What is the datum in a longitudinal weight-and-balance calculation?",
+ "a": "The manufacturer's <b>imaginary vertical reference plane</b> (or line).",
+ "w": "Every longitudinal arm is measured from it. Station zero."
+ },
+ {
+ "n": 24,
+ "m": 7,
+ "t": "number",
+ "q": "A battery is 12 in forward of the datum. What is its arm if aft is positive?",
+ "a": "<b>−12 in.</b>",
+ "w": "The arm is the signed horizontal distance from the datum to the item's own CG."
+ },
+ {
+ "n": 25,
+ "m": 7,
+ "t": "number",
+ "q": "A 6 lb radio sits at arm −10 in. What is its moment?",
+ "a": "<b>−60 lb·in.</b> Moment = weight × signed arm.",
+ "w": "Positive weight × negative arm = negative moment."
+ },
+ {
+ "n": 26,
+ "m": 7,
+ "t": "law",
+ "q": "How do you find the CG of several items of unequal weight?",
+ "a": "<span class=\"f\">CG = Σ moment ÷ Σ weight</span> — <b>add the moments, divide by the total weight</b>.",
+ "w": "Never average the arms. The result is a distance from the datum."
+ },
+ {
+ "n": 27,
+ "m": 7,
+ "t": "apply",
+ "q": "Can a valid CG arm be negative? How would you decide?",
+ "a": "<b>Yes.</b> With aft positive, a negative CG is forward of the datum.",
+ "w": "Compare it with the aircraft's published CG limits — that decides it."
+ },
+ {
+ "n": 28,
+ "m": 7,
+ "t": "term",
+ "q": "Why might an aircraft have a higher maximum ramp weight than maximum take-off weight?",
+ "a": "An allowance for <b>fuel used before the take-off roll</b> — start, run-up and taxi.",
+ "w": "The actual weight must meet the limit at each stage."
+ },
+ {
+ "n": 29,
+ "m": 7,
+ "t": "term",
+ "q": "Where do you verify published maximum weights for a specific type and configuration?",
+ "a": "The limitations in the <b>Aircraft Flight Manual (AFM)</b> and the <b>Type Certificate Data Sheet (TCDS)</b>.",
+ "w": "Match the model and configuration."
+ },
+ {
+ "n": 30,
+ "m": 7,
+ "t": "term",
+ "q": "Where do you look for the aircraft-specific installed-equipment list?",
+ "a": "The <b>current W&amp;B report and its equipment list</b> — often in the <b>AFM / POH</b> W&amp;B section.",
+ "w": "A brochure lists options for the type, not what is on this aircraft."
+ },
+ {
+ "n": 31,
+ "m": 7,
+ "t": "term",
+ "q": "What two starting values does a current empty W&B report give you for a loading calculation?",
+ "a": "The <b>empty weight</b> and the <b>empty-weight CG</b> (or its moment).",
+ "w": "The baseline before adding occupants, fuel and baggage."
+ },
+ {
+ "n": 32,
+ "m": 7,
+ "t": "number",
+ "q": "A Canadian large aircraft is outside an approved fleet empty W&B control program. When is routine reweighing due?",
+ "a": "<b>Every five years</b>, with an updated report.",
+ "w": "Transport Canada Standard 625, Appendix C, item 9."
+ },
+ {
+ "n": 33,
+ "m": 7,
+ "t": "apply",
+ "q": "How do you decide where the flight manual belongs during a reweigh?",
+ "a": "Follow the <b>aircraft-specific weighing instructions and equipment list</b>. If it is included, put it <b>at the specified station</b>.",
+ "w": "Its position sets its moment. Ask your instructor which station your lab aircraft uses."
+ },
+ {
+ "n": 34,
+ "m": 7,
+ "t": "law",
+ "q": "Why level an aircraft as specified and weigh it in still air?",
+ "a": "<b>Levelling</b> sets the reference attitude for the weighing geometry; <b>still air</b> stops aerodynamic forces changing the scale readings.",
+ "w": "Tail low = CG reads too far aft. Close the hangar doors."
+ },
+ {
+ "n": 35,
+ "m": 7,
+ "t": "apply",
+ "q": "Empty weight includes unusable fuel. The tanks are full during weighing. What fuel correction is needed?",
+ "a": "<b>Subtract the usable fuel</b> weight and its moment.",
+ "w": "The unusable fuel and its moment stay in the empty weight."
+ },
+ {
+ "n": 36,
+ "m": 7,
+ "t": "apply",
+ "q": "A technician moves a case aft without adding or removing weight. What changes in the loading record?",
+ "a": "<b>Total weight stays the same.</b> Total moment <b>increases</b> and the CG <b>moves aft</b>.",
+ "w": "Recheck the CG against the envelope."
+ }
+ ];
+(function(){
+  var KEY='asys245-cards-quiz3';
+  var st={set:'all',mod:'all',mast:{}};
+  try{ st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}')); }catch(e){}
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
+  var queue=[],cur=null,flipped=false,seen=0,total=0;
+  var card=document.getElementById('card'),q=document.getElementById('q'),a=document.getElementById('a'),why=document.getElementById('why'),kf=document.getElementById('kfront');
+  var ans=document.getElementById('ans'),hint=document.getElementById('hint'),done=document.getElementById('done'),actions=document.getElementById('actions'),scene=document.getElementById('scene');
+  var labels={term:'Term',law:'Rule',number:'Number',apply:'Apply it'};
+  function pool(){ return CARDS.map(function(c,i){c.id=i;return c}).filter(function(c){return (st.set==='all'||c.t===st.set)&&(st.mod==='all'||String(c.m)===st.mod)}); }
+  function build(fresh){ var p=pool(); total=p.length; if(fresh){ p.forEach(function(c){ delete st.mast[c.id]; }); save(); } queue=p.filter(function(c){ return (st.mast[c.id]||0)<2; }).sort(function(){return Math.random()-.5}); seen=0; next(); }
+  function stats(){ var p=pool(); var m=p.filter(function(c){return (st.mast[c.id]||0)>=2}).length; document.getElementById('tot').textContent=total; document.getElementById('mast').textContent=m; document.getElementById('rev').textContent=queue.length+(cur?1:0); document.getElementById('pos').textContent=Math.min(seen,total); document.getElementById('pbar').style.width=(total?100*m/total:0)+'%'; }
+  function next(){ flipped=false; ans.hidden=true; card.setAttribute('aria-expanded','false'); hint.textContent='Tap to show the answer'; if(!queue.length){ cur=null; scene.hidden=true; actions.hidden=true; done.hidden=false; document.getElementById('doneMsg').textContent='All '+total+' cards mastered twice. Try another set, or restart to run it cold.'; stats(); return; } scene.hidden=false; actions.hidden=true; done.hidden=true; cur=queue.shift(); seen++; kf.textContent='Card '+('0'+cur.n).slice(-2)+' · '+labels[cur.t]+' · Mod '+cur.m; q.innerHTML=cur.q; a.innerHTML=cur.a; why.innerHTML=cur.w; stats(); }
+  function flip(){ if(!cur) return; flipped=!flipped; ans.hidden=!flipped; card.setAttribute('aria-expanded',flipped?'true':'false'); hint.textContent=flipped?'Tap to hide the answer':'Tap to show the answer'; actions.hidden=!flipped; if(flipped){ var r=actions.getBoundingClientRect(); if(r.bottom>window.innerHeight) actions.scrollIntoView({block:'end',behavior:'smooth'}); } }
+  function grade(ok){ if(!cur||!flipped) return; if(ok){ st.mast[cur.id]=(st.mast[cur.id]||0)+1; if(st.mast[cur.id]<2) queue.push(cur); } else { st.mast[cur.id]=0; queue.splice(Math.min(3,queue.length),0,cur); } save(); next(); }
+  card.addEventListener('click',flip);
+  document.getElementById('got').addEventListener('click',function(){grade(true)});
+  document.getElementById('again').addEventListener('click',function(){grade(false)});
+  document.getElementById('restart').addEventListener('click',function(){build(true)});
+  document.getElementById('doneRestart').addEventListener('click',function(){build(true)});
+  document.querySelectorAll('.chip[data-set]').forEach(function(c){ c.setAttribute('aria-pressed',c.dataset.set===st.set?'true':'false'); c.addEventListener('click',function(){ st.set=c.dataset.set; save(); document.querySelectorAll('.chip[data-set]').forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')}); build(false); }); });
+  document.querySelectorAll('.chip[data-mod]').forEach(function(c){ c.setAttribute('aria-pressed',c.dataset.mod===st.mod?'true':'false'); c.addEventListener('click',function(){ st.mod=c.dataset.mod; save(); document.querySelectorAll('.chip[data-mod]').forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')}); build(false); }); });
+  document.addEventListener('keydown',function(e){ if(e.target.tagName==='INPUT') return; if(e.key===' '){e.preventDefault();flip();} else if(e.key==='1') grade(false); else if(e.key==='2') grade(true); });
+  build(false);
+
+  (function(){
+    var names={5:'Phases of Flight — climb, glide & drag',6:'Stall & High-Speed Flight',7:'Weight & Balance'};
+    var h='<div class="ph"><img src="../../assets/sait-logo.png" alt="SAIT"><img src="../../assets/safa-black.png" alt="SAFA"><div class="tt"><b>ASYS 245 · Quiz 3 · Flashcards</b><span>Performance and Weight &amp; Balance · '+CARDS.length+' cards</span></div></div>'+
+      '<p class="how">Fold along the dashed line so the question is on one side and the answer on the other, or cut out each row and fold it into a card. Cover the right column and quiz yourself.</p>';
+    [5,6,7].forEach(function(m){
+      var cs=CARDS.filter(function(c){return c.m===m}); if(!cs.length) return;
+      h+='<h2>Module '+m+' · '+names[m].replace(/&/g,'&amp;')+'</h2>';
+      cs.forEach(function(c){ h+='<div class="pc"><div class="pf"><span class="pk">Card '+('0'+c.n).slice(-2)+' · '+labels[c.t]+' · Mod '+m+'</span><b>'+c.q+'</b></div><div class="pb">'+c.a+'<small>'+c.w+'</small></div></div>'; });
+    });
+    h+='<p class="pfoot">South Alberta Flight Academy study set for ASYS 245. Not an official SAIT publication. Confirm anything safety-critical against the manual.</p>';
+    document.getElementById('printset').innerHTML=h;
+    document.getElementById('print').addEventListener('click',function(){ window.print(); });
+  })();
+})();
+</script>
+
+<script src="../../assets/safa.js" defer></script>
+</body>
+</html>

@@ -220,16 +220,16 @@ details.more p{margin:.5rem 0 0;font-size:.95rem;color:var(--ink)}
   <div class="body">
     <div class="reveal"><button type="button">Tap to reveal notes</button></div>
     <ul>
-      <li><b>Mach number</b> = the aircraft's speed <b>divided by the speed of sound</b>. Mach 0.5 = half the speed of sound; Mach 2 = twice it.</li>
+      <li><b>Mach number</b> = <b>true airspeed ÷ the local speed of sound</b> — the speed of sound in the air the aircraft is in right now, <b>not</b> the sea-level value. Mach 0.5 = half the local speed of sound; Mach 2 = twice it.</li>
       <li>The "speed of sound" is really the speed at which a <b>small disturbance (pressure wave) travels through the air</b>. Sound itself is just what the brain makes of those waves.</li>
       <li>In the standard atmosphere at sea level it is about <b>761 mph</b> (about 661 knots). It depends on <b>air temperature</b> — <b>colder air = slower speed of sound</b>. So at high altitude, where it is cold, an aircraft reaches a given Mach number at a lower true airspeed.</li>
       <li><b>Critical Mach number (M<sub>crit</sub>)</b> = the <b>aircraft</b> speed at which the air flowing <b>over the wing</b> first reaches <b>Mach 1</b>. The air over the top of a wing is faster than the aircraft, so the wing goes supersonic locally before the aircraft does.</li>
-      <li>Below M<sub>crit</sub> every bit of flow over the surface is subsonic. At M<sub>crit</sub> the fastest spot on the top surface just touches Mach 1.</li>
+      <li><b>Subsonic range = below M<sub>crit</sub></b>: every bit of flow over the surface is subsonic. At M<sub>crit</sub> the fastest spot on the top surface just touches Mach 1 — while the free stream is still subsonic.</li>
       <li>History: <b>14 October 1947</b> — Capt. <b>Chuck Yeager</b> flew the rocket-powered <b>Bell X-1</b> "Glamorous Glennis" past Mach 1, air-launched from a B-29. Bullet-shaped fuselage, thin strong wings, and an <b>adjustable horizontal stabilizer</b> made it possible.</li>
     </ul>
     <div class="fig"><svg viewBox="0 0 420 140" width="420" height="140" role="img" aria-label="Airfoil below and at critical Mach number: at critical Mach the flow over the top surface just reaches Mach 1">
       <g fill="var(--dia-fill)" stroke="var(--dia-line)" stroke-width="2"><path d="M20 80 Q80 40 160 70 Q110 95 20 80 Z"/><path d="M230 80 Q290 40 370 70 Q320 95 230 80 Z"/></g>
-      <g font-size="11" fill="var(--ink)" text-anchor="middle"><text x="90" y="24" font-weight="700">(A) below Mcrit</text><text x="90" y="110" fill="var(--muted)">all flow over the wing below Mach 1</text><text x="300" y="24" font-weight="700" fill="var(--formula)">(B) at Mcrit</text><text x="300" y="110" fill="var(--muted)">fastest spot on top just reaches Mach 1</text><text x="210" y="134" fill="var(--formula)">Mach = aircraft speed ÷ speed of sound</text></g>
+      <g font-size="11" fill="var(--ink)" text-anchor="middle"><text x="90" y="24" font-weight="700">(A) below Mcrit</text><text x="100" y="110" fill="var(--muted)">all flow below Mach 1</text><text x="300" y="24" font-weight="700" fill="var(--formula)">(B) at Mcrit</text><text x="300" y="110" fill="var(--muted)">fastest spot on top just reaches Mach 1</text><text x="210" y="134" fill="var(--formula)">Mach = true airspeed ÷ local speed of sound</text></g>
       <circle cx="285" cy="52" r="6" fill="var(--formula)"/><text x="285" y="44" font-size="10" text-anchor="middle" fill="var(--formula)" font-weight="700">M 1.0</text>
     </svg><p class="cap">The aircraft can still be well below Mach 1 (about 0.8) when the air over its wing first hits Mach 1 — that is critical Mach.</p></div>
     <details class="more"><summary>Go deeper</summary><p>Why temperature and not altitude? A pressure wave moves by molecules bumping their neighbours, and warm molecules move faster, so the wave travels faster. Cold air slows it. At 35,000 ft on a standard day the speed of sound is only about 575 kt, against about 661 kt at sea level — so an airliner cruising at Mach 0.82 is doing roughly 470 kt true. That is also why the X-1 was flown high: colder air meant Mach 1 arrived at a lower, safer true airspeed.</p></details>
@@ -246,7 +246,7 @@ details.more p{margin:.5rem 0 0;font-size:.95rem;color:var(--ink)}
       <li>A <b>shock wave</b> is a very thin wall in the air where the flow jumps from <b>supersonic to subsonic</b>. A <b>normal</b> shock wave stands at right angles (perpendicular) to the surface.</li>
       <li>As air passes <b>through</b> a shock wave: <b>pressure increases</b>, <b>temperature increases</b>, <b>velocity decreases</b> (and density increases — the air is suddenly squeezed).</li>
       <li>Shock waves form in stages: first on the <b>top</b> surface only (A), then also on the <b>bottom</b> (B), and finally the <b>whole airfoil</b> is supersonic with a bow wave ahead of it (C). The pressure jump reaching the ground is the <b>sonic boom</b>.</li>
-      <li><b>Transonic flight</b> = the transition from subsonic to supersonic, from about <b>critical Mach (≈ 0.8) to about Mach 1.3</b>. Some of the flow is subsonic and some supersonic at the same time.</li>
+      <li><b>Transonic flight</b> = the transition from subsonic to supersonic, from about <b>critical Mach (≈ 0.8) to about Mach 1.3</b>. The flow is a <b>mixture</b>: some subsonic and some supersonic at the same time. Above about Mach 1.3 the flight is <b>supersonic</b> — all the flow is supersonic.</li>
       <li><b>Drag increases greatly</b> in the transonic range. Energy is dumped into the air as heat and pressure jumps, and the engine has to make up for it. This extra drag is called <b>wave drag</b>. The Mach number where the drag rise really begins is the <b>critical drag Mach (M<sub>crd</sub>)</b>.</li>
       <li><b>Shock stall</b> = the shock wave <b>separates the boundary layer</b> behind it. Lift is lost and buffet starts, even though the angle of attack is low. A stall caused by speed, not by angle.</li>
     </ul>
@@ -291,7 +291,7 @@ details.more p{margin:.5rem 0 0;font-size:.95rem;color:var(--ink)}
 
 <section class="box sum" aria-label="Summary">
   <div class="eyebrow">Summary</div>
-  <p style="margin:.5rem 0 0;max-width:70ch">Air sticks to a surface and forms a boundary layer; when it separates the wing stalls, ideally root first so the ailerons keep working; vortex generators delay separation. Mach number is speed divided by the speed of sound, which depends on temperature; at critical Mach the flow over the wing first hits Mach 1, shock waves appear (pressure and temperature up, velocity down), wave drag rises sharply through the transonic range, and shock stall can follow. Sweepback and thin sharp wings are the designer's answers.</p>
+  <p style="margin:.5rem 0 0;max-width:70ch">Air sticks to a surface and forms a boundary layer; when it separates the wing stalls, ideally root first so the ailerons keep working; vortex generators delay separation. Mach number is true airspeed divided by the local speed of sound, which depends on temperature; at critical Mach the flow over the wing first hits Mach 1, shock waves appear (pressure and temperature up, velocity down), wave drag rises sharply through the transonic range, and shock stall can follow. Sweepback and thin sharp wings are the designer's answers.</p>
 </section>
 
 <section class="box" aria-label="Key terms">
@@ -300,7 +300,7 @@ details.more p{margin:.5rem 0 0;font-size:.95rem;color:var(--ink)}
     <div><b>Separation</b>Boundary layer lifting off the surface — the cause of a stall.</div>
     <div><b>Stall pattern</b>Where the stall starts on the wing; root-first is desirable.</div>
     <div><b>Vortex generator</b>Small fin that stirs high-energy air into the boundary layer to delay the stall.</div>
-    <div><b>Mach number</b>Aircraft speed ÷ speed of sound.</div>
+    <div><b>Mach number</b>True airspeed ÷ local speed of sound.</div>
     <div><b>Speed of sound</b>Speed a small pressure disturbance travels; ~761 mph at standard sea level; falls as air gets colder.</div>
     <div><b>Critical Mach (Mcrit)</b>Aircraft speed at which airflow over the wing first reaches Mach 1.</div>
     <div><b>Shock wave</b>Thin wall where flow drops from supersonic to subsonic; pressure and temperature up, velocity down.</div>
@@ -319,7 +319,7 @@ details.more p{margin:.5rem 0 0;font-size:.95rem;color:var(--ink)}
   <div class="score" id="score"></div>
 </section>
 
-<p class="flag">Source: ASYS 245 Module 6 course deck (Aircraft Performance — Aerodynamic Stall and High-Speed Flight), condensed. Built from the deck before class notes — it will be reconciled against the class notes when they arrive. Typical values (speed of sound in knots, the stall pattern by wing shape) are standard textbook values — confirm against the POH or manual for any real aircraft.</p>
+<p class="flag">Source: ASYS 245 Module 6 course deck (Aircraft Performance — Aerodynamic Stall and High-Speed Flight), condensed. Built from the deck before class notes — it will be reconciled against the class notes when they arrive. Typical values (speed of sound in knots, the stall pattern by wing shape) are standard textbook values — confirm against the POH or manual for any real aircraft. Checked against the Quiz 3 review package on Dec 7, 2026.</p>
 </div>
 
 <script>
@@ -344,7 +344,8 @@ details.more p{margin:.5rem 0 0;font-size:.95rem;color:var(--ink)}
     {q:'The boundary layer is…',o:['the thin layer where air speed goes from zero at the surface up to free-stream speed','the layer of ice on a cold wing','the air above the critical angle of attack'],a:0,fb:'Air sticks to the skin and slows the layers above it. The outside flow treats the edge of that layer as the wing\'s shape.'},
     {q:'Designers want the stall to begin at the wing root because…',o:['the root is stronger','the tips and ailerons keep flying, so roll control is kept','it is easier to repair'],a:1,fb:'Root-first = ailerons still in flowing air and a buffet warning before the whole wing lets go.'},
     {q:'A vortex generator delays the stall by…',o:['adding camber to the wing','pulling high-energy air into the boundary layer so it stays attached','reducing the wing area'],a:1,fb:'Each small fin spins a vortex that mixes fast outside air down into the tired boundary layer.'},
-    {q:'Critical Mach number is the speed at which…',o:['the whole aircraft reaches Mach 1','the airflow over the wing first reaches Mach 1','the engine cannot produce more thrust'],a:1,fb:'Air over the top of the wing is faster than the aircraft, so it goes supersonic first — typically when the aircraft is around Mach 0.8.'},
+    {q:'Mach number compares true airspeed with…',o:['the speed of sound at sea level, always 761 mph','the local speed of sound in the air the aircraft is flying through','the aircraft\'s critical Mach number'],a:1,fb:'Mach = TAS ÷ local speed of sound. 761 mph is only the standard sea-level value; up high the air is colder, the speed of sound is lower, and the same TAS is a higher Mach number.'},
+ {q:'Critical Mach number is the speed at which…',o:['the whole aircraft reaches Mach 1','the airflow over the wing first reaches Mach 1','the engine cannot produce more thrust'],a:1,fb:'Air over the top of the wing is faster than the aircraft, so it goes supersonic first — typically when the aircraft is around Mach 0.8.'},
     {q:'As air passes through a shock wave, pressure, temperature and velocity…',o:['all increase','pressure and temperature increase, velocity decreases','all decrease'],a:1,fb:'The air is suddenly squeezed: pressure up, temperature up, speed down (and density up).'},
     {q:'Why does sweepback help at high speed?',o:['it reduces the effective Mach number along the chord, raising critical Mach','it makes the wing lighter','it increases lift at low speed'],a:0,fb:'Only the flow crossing the chord counts for shock formation. Sweep means less of the airflow does that, so shocks form later. Thin, sharp wings are the other answer.'},
     {q:'A wing stalls because…',o:['the airspeed is too low','the angle of attack is too high and the boundary layer separates','the engine loses power'],a:1,fb:'Angle, not speed, causes the stall. Past the critical angle the boundary layer separates and lift drops abruptly — at any airspeed.'},

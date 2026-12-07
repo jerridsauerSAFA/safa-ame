@@ -145,6 +145,7 @@ details.more p{margin:.5rem 0 0;font-size:.95rem;color:var(--ink)}
     <ul>
       <li>Every flight has <b>three phases</b>: <b>climb</b> (including take-off), <b>cruise</b> (level flight) and <b>descent</b> (including landing). Performance = how well the aircraft does each one.</li>
       <li><b>Parasite drag</b> (skin friction, form, interference) <b>rises</b> with speed — roughly with the square of it. Faster = much more parasite drag.</li>
+      <li>Parasite drag also follows <b>air density</b>. Same shape, same <b>true airspeed</b>, thinner air (higher altitude) = <b>less form drag</b>, not more. Always ask what the comparison holds the same.</li>
       <li><b>Induced drag</b> (the price of making lift) <b>falls</b> as speed rises. This is the part that feels backwards: slow flight needs a high angle of attack, and that makes lots of induced drag.</li>
       <li><b>Total drag</b> = parasite + induced. Plot it against speed and you get a <b>U-shaped curve</b>.</li>
       <li>The <b>bottom of the U</b> is where parasite and induced drag are <b>equal</b>. That speed is <b>L/D<sub>MAX</sub></b> — the least drag for the lift you need, and the most efficient speed to fly. It matters in every phase, especially cruise and glide.</li>
@@ -333,7 +334,7 @@ details.more p{margin:.5rem 0 0;font-size:.95rem;color:var(--ink)}
   <div class="score" id="score"></div>
 </section>
 
-<p class="flag">Source: ASYS 245 Module 5 Phases of Flight course deck, condensed. Built from the deck before class notes — it will be reconciled against the class notes when they arrive. Typical values (airspeed-indicator colours, the Gimli Glider numbers) are standard textbook values — confirm against the POH or manual for any real aircraft.</p>
+<p class="flag">Source: ASYS 245 Module 5 Phases of Flight course deck, condensed. Built from the deck before class notes — it will be reconciled against the class notes when they arrive. Typical values (airspeed-indicator colours, the Gimli Glider numbers) are standard textbook values — confirm against the POH or manual for any real aircraft. Checked against the Quiz 3 review package on Dec 7, 2026.</p>
 </div>
 
 <script>
@@ -365,7 +366,8 @@ details.more p{margin:.5rem 0 0;font-size:.95rem;color:var(--ink)}
     {q:'For the longest glide distance after an engine failure, fly…',o:['minimum sink speed','best glide speed (L/D max)','as slowly as possible'],a:1,fb:'Best glide gives the most distance; minimum sink (a bit slower) gives the most time. To reach a field you want distance.'},
     {q:'With the engine failed, the pilot controls airspeed by…',o:['the mixture','the flaps','the aircraft\'s attitude — nose angle to the horizon'],a:2,fb:'No power = attitude controls speed. Nose down to go faster, nose up to slow down. With power, in level flight, the throttle sets speed.'},
     {q:'The red line on an airspeed indicator marks…',o:['Vso — stall speed in the landing configuration','Vne — never-exceed speed','Vfe — maximum flap speed'],a:1,fb:'Vne is the red line. The white arc runs from Vso at the bottom to Vfe at the top; Va is not marked — it is on a placard or in the POH.'},
-    {q:'Glide ratio is the ratio of…',o:['airspeed to rate of sink','horizontal distance to vertical distance','lift to weight'],a:1,fb:'Horizontal distance to vertical distance — a 10:1 glide ratio means 10 forward for every 1 down. It is the same number as L/D at best glide speed.'},
+    {q:'A fairing is flown at the same true airspeed at sea level and then at 10,000 ft. Its form drag up high is…',o:['greater, because altitude adds drag','smaller, because the air is less dense','the same, because the shape has not changed'],a:1,fb:'Form drag follows dynamic pressure (½ρV²). Same true airspeed, lower density = less form drag. That is also why cruise speed goes up with altitude.'},
+ {q:'Glide ratio is the ratio of…',o:['airspeed to rate of sink','horizontal distance to vertical distance','lift to weight'],a:1,fb:'Horizontal distance to vertical distance — a 10:1 glide ratio means 10 forward for every 1 down. It is the same number as L/D at best glide speed.'},
     {q:'To stay in the air the longest time (not the farthest distance) with the engine failed, fly…',o:['minimum sink speed','best glide speed','Vne'],a:0,fb:'Minimum sink is at the bottom of the power-required curve — slightly slower than best glide. Best glide (L/D max) gives distance; minimum sink gives time.'}
   ];
   var quiz=document.getElementById('quiz'), score=document.getElementById('score'); var got={};
