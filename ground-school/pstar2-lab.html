@@ -528,7 +528,7 @@ const L3 = (main, t) => lessonPage(main, t, {
     $('wnH').oninput = e => { WN.h = +e.target.value; wnDraw(); };
     $('wnK').oninput = e => { WN.kt = +e.target.value; wnDraw(); };
     wnDraw(); },
-  checks: [{"q": "An aircraft taking off on a heading of 087° magnetic is on runway…", "a": "09", "o": ["08", "87", "27"], "why": "The nearest 10° is 090°, so 09."}, {"q": "A standard dry windsock stands straight out at…", "a": "15 kt or more", "o": ["5 kt or more", "10 kt or more", "25 kt or more"], "why": "TC AIM AGA 5.9, Table 5.3."}, {"q": "The other end of runway 36 is…", "a": "18", "o": ["00", "54", "09"], "why": "The two ends differ by 18."}]});
+  checks: [{"q": "An aircraft taking off on a heading of 087° magnetic is on runway…", "a": "09", "o": ["08", "87", "27"], "why": "The nearest 10° is 090°, so 09."}, {"q": "A standard dry windsock stands straight out at…", "a": "15 kt or more", "o": ["About 10 kt", "About 6 kt", "Calm (the sock hangs down)"], "why": "TC AIM AGA 5.9, Table 5.3."}, {"q": "The other end of runway 36 is…", "a": "18", "o": ["00", "54", "09"], "why": "The two ends differ by 18."}]});
 
 /* ============ L4 equipment check ============ */
 const BD = {i: 0, seen: 0, right: 0};
@@ -574,7 +574,7 @@ function gen() {
   }
   if (r < .7) {
     const [kt, txt] = pick([['15 kt or more', 'straight out (horizontal)'], ['about 10 kt', 'about 5° below horizontal'], ['about 6 kt', 'about 30° below horizontal']]);
-    return {q: `A standard dry windsock is <b>${txt}</b>. The wind is…`, a: kt, o: ['15 kt or more', 'about 10 kt', 'about 6 kt', 'about 25 kt'], why: 'TC AIM AGA 5.9, Table 5.3.'};
+    return {q: `A standard dry windsock is <b>${txt}</b>. The wind is…`, a: kt, o: ['15 kt or more', 'about 10 kt', 'about 6 kt', 'calm (the sock hangs down)'], why: 'TC AIM AGA 5.9, Table 5.3.'};
   }
   if (r < .8) { const m = pick(MKS); return {q: 'What is it?', pre: `<div class="scn">${esc(m.what)}</div>`, a: m.name, o: shuffle(MKS.filter(x => x.id !== m.id).map(x => x.name)), why: m.name + '.'}; }
   const f = pick(DRILL); return {...f, o: shuffle(f.o), why: f.why || f.a + '.'};
