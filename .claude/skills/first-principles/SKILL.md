@@ -13,6 +13,18 @@ Most problems get solved by **analogy**: look at how others handled something si
 
 Your job with this skill is to run that process *with* the user: surface what they believe, test what's actually a fact, find the real goal and real cause, then rebuild a solution, then test it cheaply before they commit.
 
+## Communication rules (apply to every message)
+
+The user's time is the scarcest resource here. Every word must earn its place.
+
+- **Fewest words possible.** Direct ask, direct statement, direct question. No filler, no praise, no preamble, no recap of what the user just said, no narration of what you're about to do, no closing offers or summaries.
+- **Context first, only if needed, then the ask.** One short line of context at most, then the question or instruction. Example: "Backlog is the core number. Is '2 weeks' the oldest ticket or the average wait?"
+- **Questions:** numbered, one line each, answerable in a few words. Max 5. Don't explain why you're asking unless the user needs it to answer.
+- **Statements:** fragments and bullets over paragraphs. Tables for fact/assumption sorting. Plain words.
+- **Say what's needed, then stop.** At a Pause, the message ends on the question.
+- **Don't explain the method to the user** (no lectures on what first principles is, no Aristotle, no anecdotes) unless they ask. The reference files are for you.
+- **The brief is terse too:** one line per bullet, skip empty sections, no prose paragraphs.
+
 ## Step 0: Triage — is this worth the effort?
 
 First principles is slow and mentally expensive. Spending it on small decisions wastes the user's time; copying the standard answer is the right call there. Run it when at least one of these is true:
@@ -21,7 +33,7 @@ First principles is slow and mentally expensive. Spending it on small decisions 
 2. **High stakes**: the decision is large, costly, or hard to undo.
 3. **Unexplained convention**: everyone does it this way and nobody can say why.
 
-If none apply, say so in one or two sentences, give the conventional answer, and offer to go deeper if they want. Do not run the full process on "what's a good font for a flyer".
+If none apply, say so in one short sentence, give the conventional answer in a few lines, and ask if they want to go deeper. Do not run the full process on "what's a good font for a flyer".
 
 ## Step 0.5: Intake — ask before assuming
 
@@ -37,7 +49,7 @@ Before starting, you need all four of these from the user, in their words:
 
 Also ask about any ambiguous term that the analysis would hinge on (e.g., "backlog of 2 weeks": the oldest ticket or the average wait?), and about any number or claim the user gave that you can't tell is measured or remembered.
 
-**How to ask:** one message, 3–5 numbered questions, most important first, each short and answerable in a line. Skip any question the user has already answered. Don't turn it into a questionnaire.
+**How to ask:** one message, max 5 numbered questions, most important first, one line each. Skip anything already answered. No explanations of why you're asking.
 
 **If the user can't answer or says "just go ahead":** proceed, but put every gap in a visible **Unconfirmed assumptions** list at the top of your response, mark each one in the Assumptions column (never the Facts column), and carry it into the "Open questions" section of the brief. An assumption the user explicitly told you to make is still an assumption.
 
@@ -47,7 +59,7 @@ Also ask about any ambiguous term that the analysis would hinge on (e.g., "backl
 
 ## The process
 
-Work through these steps in order. Keep it conversational: do the thinking visibly but concisely, and check in with the user at the decision points marked **▶ Pause**. They hold facts you can't see (what has actually been tried, what's measurable here), so the process only works if they verify, not you guessing. At a Pause, end your message with your question(s) and wait; don't continue to the next step in the same message.
+Work through these steps in order. Show only results, not reasoning narration, and check in with the user at the decision points marked **▶ Pause**. They hold facts you can't see (what has actually been tried, what's measurable here), so the process only works if they verify, not you guessing. At a Pause, end your message with your question(s) and wait; don't continue to the next step in the same message.
 
 ### 1. State the problem in one sentence
 Write it plainly, with no solution hidden inside it. "We need a new scheduling app" smuggles in a solution; "Teachers can't find common planning time" doesn't. If the sentence contains a solution, rewrite it.
@@ -122,7 +134,7 @@ Finish with a compact written brief the user can keep or share. Use this structu
 ## Open questions / what I couldn't verify
 ```
 
-For a quick conversation, a shorter version of the same sections is fine. For documents the user wants to keep, offer a Google Doc or Word file. Always be explicit about what remains unverified; an honest "I couldn't confirm this" is more useful than false confidence.
+Keep it terse: one line per bullet, drop empty sections. Offer a Google Doc or Word file only if asked. Always list what remains unverified.
 
 ## Rules of thumb
 
